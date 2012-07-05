@@ -9,3 +9,14 @@ Watai is aimed at websites and web applications that are complex enough to benef
 Since the same tests can be run in almost any browser*, any webapp can also easily check cross-browser functional support.
 
 _* supported by WebDriver, i.e. practically [all browsers](http://seleniumhq.org/about/platforms.html)_
+
+Limitations
+-----------
+
+Watai, like any **integration-level** testing framework, can not be considered a properly testing strategy on its own.
+
+You should have unit tests for your application, usually written in the language of the corresponding part (i.e. Javascript tests for client-side code, another set in the language of the server…). If your application is complex, adding functional-level tests is a good thing.
+
+Integration-level testing validates _scenarios_, expected behavior, but cannot help in pinpointing a failure origin as much as unit testing can. Moreover, even though Watai does its best to seriously improve the process of writing and maintaining such high-level tests, since they run across so many components, they will always require more effort.
+
+Watai has the same limitations as any other integration-level testing tool: it has to be used at the proper stage, and to validate reasonably complex behavior to add value.

@@ -32,3 +32,35 @@ If you don’t have the Selenium _standalone server_, [download it](https://code
 If you're sure the server JAR has been started up, but it can't be reached, then it could be that its URL is improperly set up.
 
 The default connection URL is the default one provided by the server, i.e. `127.0.0.1:4444/wd/hub`. If you configured Selenium otherwise, or have an IPv6-only network, or whatever else, you have to override this value in the `config.js` file, at the `connectURL` key.
+
+Selenium complains it can’t find the browser I asked for
+========================================================
+
+Symptom
+-------
+
+Starting a test fails immediately with an error like “Could not find default Chrome binary” or “Cannot find firefox binary in PATH.”.
+
+Reason
+------
+
+The browser you are trying to invoke most likely doesn’t reside at its default location, and Selenium’s default path won’t match it.
+
+That is, assuming the browser you are asking for is actually installed on the server machine  :)
+
+Steps
+-----
+
+### Is the browser installed? ###
+
+If not, install it.
+
+### Is the browser in a non-default location? ###
+
+You can specify where to look for browsers through some keys in the `config` file:
+
+* For FireFox: `firefox_binary`.
+* For Chrome: `'chrome.binary'`.
+
+In both cases, you should specify the path for the _binary_ (i.e. OS X users, not the `.app`, the `.app/Contents/MacOS/<bin>`), as a string.
+

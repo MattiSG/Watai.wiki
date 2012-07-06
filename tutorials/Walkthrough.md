@@ -71,3 +71,28 @@ Data
 You might have wondered where the `lookupTerm` variable comes from. Open the `ZeroClickData` file: here it is!
 
 Using **data files** to store values is optional, but it is recommended as a way to decouple concerns even more. In our example, if we wanted to test another ambiguous term, there’s absolutely no hesitation where to go define it: simply open the data file, replace `"Toto"` with the new term, start the test.
+
+Executing the suite
+-------------------
+
+_If you don’t have Google Chrome, change the `browserName` in `config.js`, for example to `firefox`._
+
+Depending on whether you installed Watai globally or not through NPM, the command to issue will be slightly different:
+
+* For a global install: `watai <global NPM install folder>/watai/example/DuckDuckGo` (`<global NPM install folder>` should be `/usr/local/lib/node_modules` for Unices).
+* For a local install, within the Watai folder: `./go example/DuckDuckGo`.
+
+➥ If there’s any problem (did you start the Selenium server?), don’t despair and check the [troubleshooting guide](../Troubleshooting), this should be an easy fix  :)
+
+To run a test suite, simply use `watai` (global install) or `path/to/go` (local install) and pass it the folder containing your config, widgets, data, and features files. Nested folders are not suppported yet.
+
+Conclusion
+----------
+
+Ok, this was a small test suite, but it was enough to see all components of one with Watai!
+
+From here on, you could [fork and create a pull request](https://github.com/MattiSG/Watai/) or [create an issue](https://github.com/MattiSG/Watai/issues) if you found something wrong / frustrating / poorly written in this introduction  :)
+
+If you feel ready, you could try to create your own test suite, using the DuckDuckGo example and keeping the [PDC example](https://github.com/MattiSG/Watai/tree/master/example/PDC) nearby to see more complex uses.
+
+[Go back home](../Home).

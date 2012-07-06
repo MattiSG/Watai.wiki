@@ -34,8 +34,6 @@ Widgets also abstract these behaviors and make them callable directly, with a me
 
 Open the `SearchBarWidget` file: there is once again the `elements` hash, but there’s also an **action** defined: the `searchFor` key is a Javascript function that takes a parameter and sequences different basic steps. With this action, we will be able to search for an ambiguous term, as our scenario needs.
 
-Before writing your own actions, you will need to read a bit about [how exactly to write them](../spec/Actions) to avoid pitfalls.
-
 Features
 --------
 
@@ -82,7 +80,7 @@ Depending on whether you installed Watai globally or not through NPM, the comman
 * For a global install: `watai <global NPM install folder>/watai/example/DuckDuckGo` (`<global NPM install folder>` should be `/usr/local/lib/node_modules` for Unices).
 * For a local install, within the Watai folder: `./go example/DuckDuckGo`.
 
-➥ If there’s any problem (did you start the Selenium server?), don’t despair and check the [troubleshooting guide](../Troubleshooting), this should be an easy fix  :)
+➥ If there’s any problem (did you start the Selenium server?), don’t despair and check the [[troubleshooting guide|Troubleshooting]], this should be an easy fix  :)
 
 To run a test suite, simply use `watai` (global install) or `path/to/go` (local install) and pass it the folder containing your config, widgets, data, and features files. Nested folders are not suppported yet.
 
@@ -95,4 +93,4 @@ From here on, you could [fork and create a pull request](https://github.com/Matt
 
 If you feel ready, you could try to create your own test suite, using the DuckDuckGo example and keeping the [PDC example](https://github.com/MattiSG/Watai/tree/master/example/PDC) nearby to see more complex uses.
 
-[Go back home](../Home).
+[[Go back home|Home]].

@@ -5,7 +5,7 @@ Watai (temporary name) is a **declarative, bottom-up BDD, full-stack web testing
 
 It is both a test runner engine (i.e. it executes tests) and a set of architectural patterns to make you write **maintainable**, **solid** end-to-end (GUI) tests for browsers.
 
-➥ [Read the introduction (5 min) and do the walkthrough (10 min) now](tutorials/Introduction)!
+➥ [[Read the introduction (5 min) and do the walkthrough (10 min) now|Introduction]]!
 
 Where to go next?
 -----------------
@@ -17,8 +17,8 @@ Where to go next?
 
 ### Usage ###
 
-* [[Introduction|tutorials/Introduction]]
-* [[Walkthrough|tutorials/Walkthrough]]
+* [[Introduction]]
+* [[Walkthrough]]
 * [[Troubleshooting]]
 
 ### Development ###

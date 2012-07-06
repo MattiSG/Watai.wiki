@@ -22,7 +22,7 @@ Steps
 
 You can check whether the server is available by accessing `127.0.0.1:4444/wd/hub` in a browser. If no page is displayed, then the server is not started (or you configured it differently, see step 2).
 
-If you did not start the Selenium _standalone server_, [download it](https://code.google.com/p/selenium/downloads/list) (_server-standalone_, ok?) and start it in the background:
+If you don’t have the Selenium _standalone server_, [download it](https://code.google.com/p/selenium/downloads/list) (_server-standalone_, ok?) and start it in the background:
 
 	java -jar path/to/downloaded/selenium-standalone.jar &
 

@@ -15,3 +15,4 @@ The high-level roadmap of planned features is as follows:
 * v0.2:	Async operations (AJAX…) support.
 * v0.3:	Tests syntax improvements, based on early feedback.
 * v0.4:	Improving the bottom-up BDD feature.
+* v0.5: Features dependencies handling for automatic ordering and parallelization.

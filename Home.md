@@ -14,6 +14,7 @@ Where to go next?
 
 * [[Why should I use Watai?|Rationale]]
 * [[Beyond buzzwords, what is Watai?|Definition]]
+* [Installation](https://github.com/MattiSG/Watai/)
 
 ### Usage ###
 

@@ -8,11 +8,11 @@ Let’s present a test for the [DuckDuckGo](https://duckduckgo.com) search engin
 
 Let’s imagine we are engineers at DuckDuckGo, and we want to test whether a Zero Click Info box comes up for an ambiguous request: **“Toto”**.
 
-[[duckduckgo_search.png|alt=Searching for “Toto”|align=center]]
+[[/tutorials/images/duckduckgo_search.png|align=center]]
 
 Are we looking for the band? The footballer? The African textile vendor? The result page should help the user narrow down his search.
 
-[[duckduckgo_zeroclickbox.png|alt=Zero Click Box for “Toto”|align=center]]
+[[/tutorials/images/duckduckgo_zeroclickbox.png|align=center]]
 
 Scenario
 --------

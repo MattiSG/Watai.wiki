@@ -5,7 +5,7 @@ _This introductory walk through writing a Watai test is based on the scenario de
 
 Open the [`example/DuckDuckGo`](https://github.com/MattiSG/Watai/tree/master/example/DuckDuckGo) folder.
 
-[[duckduckgo_folderlisting.png|alt=Folder listing]]
+[[/tutorials/images/duckduckgo_folderlisting.png|alt=Folder listing]]
 
 We see a `config` file, two `Widget` files, a `Feature` and a `Data` file. Those are all the components of a Watai test. This walkthrough will examine them in more details.
 

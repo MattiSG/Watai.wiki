@@ -34,5 +34,5 @@ Too easy:
 ### Others ###
 
 1. Download the proper precompiled version for your platform from [ChromeDriver’s downloads](http://code.google.com/p/chromedriver/downloads/list).
-2. Make the downloaded file executable (`chmod a+x path/to/executable`).
-3. Place the downloaded executable in your `PATH` (`mv path/to/executable /usr/local/bin` for example, for Unices), or set the `webdriver.chrome.driver` system property to the path of the executable.
+2. Make the downloaded file executable (`chmod a+x path/to/chromedriver`).
+3. Place the downloaded executable in your `PATH` (`mv path/to/chromedriver /usr/local/bin` for example, for Unices), or set the `webdriver.chrome.driver` system property to the path of the executable.

@@ -73,7 +73,7 @@ Using **data files** to store values is optional, but it is recommended as a way
 Executing the suite
 -------------------
 
-_If you don’t have Google Chrome, change the `browserName` in `config.js`, for example to `firefox`._
+_The following assumes you have [Firefox](https://www.mozilla.org/firefox/) installed. If you don’t want to install it, read how to [[test with Chrome|Testing-with-Chrome]], for example._
 
 Depending on whether you installed Watai globally or not through NPM, the command to issue will be slightly different:
 

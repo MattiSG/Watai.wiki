@@ -77,10 +77,10 @@ _The following assumes you have [Firefox](https://www.mozilla.org/firefox/) inst
 
 Depending on whether you installed Watai globally or not through NPM, the command to issue will be slightly different:
 
-* For a global install: `watai <global NPM install folder>/watai/example/DuckDuckGo` (`<global NPM install folder>` should be `/usr/local/lib/node_modules` for Unices).
+* For a global install: `watai /usr/local/lib/node_modules/watai/example/DuckDuckGo` (or replace `/usr/local/lib/node_modules` with the global NPM install folder under Windows or if you changed it to something else).
 * For a local install, within the Watai folder: `./go example/DuckDuckGo`.
 
-➥ If there’s any problem (did you start the Selenium server?), don’t despair and check the [[troubleshooting guide|Troubleshooting]], this should be an easy fix  :)
+➥ If there’s any problem (did you start the Selenium server?), don’t despair and check the [[troubleshooting guide|Troubleshooting]], there should be an easy fix  :)
 
 To run a test suite, simply use `watai` (global install) or `path/to/go` (local install) and pass it the folder containing your config, widgets, data, and features files. Nested folders are not suppported yet.
 

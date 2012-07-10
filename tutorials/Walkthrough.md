@@ -3,7 +3,7 @@ Walkthrough: the DuckDuckGo case
 
 _This introductory walk through writing a Watai test is based on the scenario described in the [introduction](Introduction)._
 
-Open the [`example/DuckDuckGo`](https://github.com/MattiSG/Watai/tree/master/example/DuckDuckGo) folder.
+Download the [DuckDuckGo example](https://github.com/downloads/MattiSG/Watai/Watai-DuckDuckGo-example.zip) and open it in your file browser.
 
 [[/tutorials/images/duckduckgo_folderlisting.png|alt=Folder listing]]
 

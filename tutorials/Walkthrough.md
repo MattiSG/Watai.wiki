@@ -15,7 +15,7 @@ Configuration
 The `config` file exports a hash with two mandatory key-value pairs:
 
 * A `baseURL` that describes the URL at which the test should start.
-* A `driverCapabilities` hash that can contain any key-value pair defined in Selenium’s [DesiredCapabilities](http://code.google.com/p/selenium/wiki/DesiredCapabilities). The most important one is `browserName`.
+* A `driverCapabilities` hash that can contain any key-value pair defined in Selenium’s [DesiredCapabilities](http://code.google.com/p/selenium/wiki/DesiredCapabilities). The most important one is `browserName`. If your Firefox browser is stored in an unusual location, now might be a good time to uncomment the `firefox_binary` key, too  :)
 
 Widgets
 -------
@@ -77,8 +77,8 @@ _The following assumes you have [Firefox](https://www.mozilla.org/firefox/) inst
 
 Depending on whether you installed Watai globally or not through NPM, the command to issue will be slightly different:
 
-* For a global install: `watai /usr/local/lib/node_modules/watai/example/DuckDuckGo` (or replace `/usr/local/lib/node_modules` with the global NPM install folder under Windows or if you changed it to something else).
-* For a local install, within the Watai folder: `./go example/DuckDuckGo`.
+* For a global install: `watai path/to/downloaded/Watai-DuckDuckGo-example/`.
+* For a local install, within the Watai folder: `./go path/to/downloaded/Watai-DuckDuckGo-example/`.
 
 ➥ If there’s any problem (did you start the Selenium server?), don’t despair and check the [[troubleshooting guide|Troubleshooting]], there should be an easy fix  :)
 
@@ -89,8 +89,8 @@ Conclusion
 
 Ok, this was a small test suite, but it was enough to see all components of one with Watai!
 
-From here on, you could [fork and create a pull request](https://github.com/MattiSG/Watai/) or [create an issue](https://github.com/MattiSG/Watai/issues) if you found something wrong / frustrating / poorly written in this introduction  :)
+Please [fork and create a pull request](https://github.com/MattiSG/Watai/) or [create an issue](https://github.com/MattiSG/Watai/issues) if you found something wrong / frustrating / poorly written in this introduction  :)
 
-If you feel ready, you could try to create your own test suite, using the DuckDuckGo example and keeping the [PDC example](https://github.com/MattiSG/Watai/tree/master/example/PDC) nearby to see more complex uses.
+If you feel ready, you could try to create your own test suite, using the DuckDuckGo example and keeping the [PDC example](https://github.com/MattiSG/Watai/tree/master/example/PDC) nearby to see more complex uses. You could also try to [[run the example with Chrome|Testing-with-Chrome]]
 
 [[Go back home|Home]].

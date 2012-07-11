@@ -1,17 +1,16 @@
-I get `getaddrinfo ENOENT` exceptions whenever I try to execute a test
-----------------------------------------------------------------------
+I get `ENOENT` or `ECONNREFUSED` errors whenever I try to execute a test
+------------------------------------------------------------------------
 
 ### Symptom ###
 
-When running the program or executing its tests, you get the following error:
+When running the program or executing its tests, you get one of the following errors:
 
 	Error: Unable to send request: getaddrinfo ENOENT
+	Error: Unable to send request: connect ECONNREFUSED
 	
 ### Reason ###
 	
 This means the Selenium server could not be reached. That server is responsible for forwarding automation instructions to managed browsers. If it is not available, WebDriverJS will exit brutally with the above error.
-
-As the stack trace tells you, there is no easy way to catch this exception as the responsible code is called back from a timeout.
 
 ### Steps ###
 

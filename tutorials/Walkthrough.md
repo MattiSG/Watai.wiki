@@ -73,16 +73,13 @@ Using **data files** to store values is optional, but it is recommended as a way
 Executing the suite
 -------------------
 
-_The following assumes you have [Firefox](https://www.mozilla.org/firefox/) installed. If you don’t want to install it, read how to [[test with Chrome|Testing-with-Chrome]], for example._
+To run a test suite, simply use `watai` and pass it paths to folders containing your config, widgets, data, and features files.
 
-Depending on whether you installed Watai globally or not through NPM, the command to issue will be slightly different:
+_The following assumes you have Firefox installed. If not, [do it now](https://www.mozilla.org/firefox/). If you don’t want to install Firefox, read how to [[test with Chrome|Testing-with-Chrome]], for example._
 
-* For a global install: `watai path/to/downloaded/Watai-DuckDuckGo-example/`.
-* For a local install, within the Watai folder: `./go path/to/downloaded/Watai-DuckDuckGo-example/`.
+	watai path/to/downloaded/Watai-DuckDuckGo-example/`.
 
 ➥ If there’s any problem (did you start the Selenium server?), don’t despair and check the [[troubleshooting guide|Troubleshooting]], there should be an easy fix  :)
-
-To run a test suite, simply use `watai` (global install) or `path/to/go` (local install) and pass it the folder containing your config, widgets, data, and features files. Nested folders are not suppported yet.
 
 Conclusion
 ----------

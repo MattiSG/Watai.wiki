@@ -12,7 +12,7 @@ When running the program or executing its tests, you get one of the following er
 	
 This means the Selenium server could not be reached. That server is responsible for forwarding automation instructions to managed browsers. If it is not available, WebDriverJS will exit brutally with the above error.
 
-### Steps ###
+### Solutions ###
 
 #### Is the Selenium server running? ####
 
@@ -42,7 +42,7 @@ The browser you are trying to invoke most likely doesn’t reside at its default
 
 That is, assuming the browser you are asking for is actually installed on the server machine  :)
 
-### Steps ###
+### Solutions ###
 
 #### Is the browser installed? ####
 
@@ -56,3 +56,18 @@ You can specify where to look for browsers through some keys in the `config` fil
 * For Chrome: `'chrome.binary'`.
 
 In both cases, you should specify the path for the _binary_ (i.e. OS X users, not the `.app`, the `.app/Contents/MacOS/<bin>`), as a string.
+
+The `watai` command is not defined
+----------------------------------
+
+### Symptom ###
+
+When trying to run `watai some/test/suite`, the command line interpreter complains that `watai: command not found`.
+
+### Reason ###
+
+You probably did not install Watai globally, and did not try to use `watai` in the same session as when you defined the alias during the installation.
+
+### Solution ###
+
+Read the [installation procedure](https://github.com/MattiSG/Watai/#global-install-easiest) again, and either install globally or run the `alias` / `doskey` command again to have the shortcut available in the current session.

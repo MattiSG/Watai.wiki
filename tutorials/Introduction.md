@@ -73,11 +73,11 @@ Ok, this is now a bit easier to maintain: if we ever change the DOM, we know whe
 
 However, if we now want to access the header of the Zero Click Info box in another test, how are we going to do this? `spec.findWithId(ZeroClickBoxTest.ZEROCLICKHEADING_ID)`? How long until the cross-references become impossible to manage? In which test should those definitions fit? Plus, there’s a single block of code that does setup, actions, and assertions…
 
-Conclusion
-----------
+Using Watai
+-----------
 
 All of this leads to very lowly cohesive tests and tight coupling between DOM description and inbetween tests. As Steven Hazel from SauceLabs put it: [_“We’re the cavemen of browser tests”_](http://sauceio.com/index.php/2011/05/testright-browser-testing-done-right/).
 
-Hoping that you now have a basic understanding of the issues Watai tries to solve, let’s describe the architecture it offers with the [DuckDuckGo example walkthrough](Walkthrough).
+Hoping that you now have a basic understanding of the issues Watai tries to solve, let’s describe the architecture it offers:
 
-_Talking about SauceLabs, it might also be a good time to look at the [[credits|Credits]]  :)_
+### Go to the [[DuckDuckGo example walkthrough|Walkthrough]]! ###

@@ -80,4 +80,4 @@ All of this leads to very lowly cohesive tests and tight coupling between DOM de
 
 Hoping that you now have a basic understanding of the issues Watai tries to solve, let’s describe the architecture it offers with the [DuckDuckGo example walkthrough](Walkthrough).
 
-_Talking about SauceLabs, it might also be a good time to look at the [credits](../Credits)  :)_
+_Talking about SauceLabs, it might also be a good time to look at the [[credits|Credits]]  :)_

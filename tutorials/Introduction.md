@@ -17,7 +17,7 @@ Are we looking for the band? The footballer? The African textile vendor? The res
 Scenario
 --------
 
-Based on the above requirements, we can create the following testing scenario:
+Based on the above requirements, we can formalize the following testing scenario:
 
 1. Go to `duckduckgo.com`.
 2. Type “Toto” in the search field.

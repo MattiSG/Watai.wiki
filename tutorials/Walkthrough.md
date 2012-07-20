@@ -28,7 +28,7 @@ Open the `ZeroClickWidget` file: it is simply a hash containing another hash nam
 
 ### Semantic behaviors: Actions ###
 
-However, Widgets are a bit more than simple mapping repositories. Indeed, interface components in webapps are not _only_ sets of elements. They can also allow offer complex actions to the user, that are triggered by combining basic actions (clicks, text input…) across their elements.
+However, Widgets are a bit more than simple mapping repositories. Indeed, interface components in webapps are not _only_ sets of elements. They can also offer complex actions to the user, that are triggered by combining basic actions (clicks, text input…) across their elements.
 
 Widgets also abstract these behaviors and make them callable directly, with a meaningful name instead of repeating a series of basic actions that carry no meaning.
 
@@ -41,7 +41,7 @@ So, we have now defined all needed elements and actions for our scenario. Howeve
 
 ### Test definition: Description ###
 
-Just like a Widget, a Feature is a hash, except that it has two expected keys instead of one.
+Just like a Widget, a Feature is a hash, except that it has two mandatory keys instead of one.
 
 To present what feature (expected behavior) you are testing exactly, associate a string to the `description` key. It is usually a good idea to write a sentence with “should” in it, or you can go all the way to BDD-style with a “Given-When-Then”.
 

@@ -1,0 +1,46 @@
+Development environment
+=======================
+
+Build tool
+----------
+
+Build processes are automated through a bash script, `go`. All Node dev dependencies can be installed with:
+
+	cd path/to/watai/install
+	npm install .
+
+The following commands will then be available.
+
+### Test ###
+
+Test runner: [Mocha](http://visionmedia.github.com/mocha/).
+
+	go test
+
+### Coverage ###
+
+Test coverage analysis: Mocha + [JScoverage](https://github.com/visionmedia/node-jscoverage).
+
+	go coverage
+
+### Documentation generation ###
+
+Documentation generator: [JSdoc-toolkit](https://code.google.com/p/jsdoc-toolkit/).
+
+Documentation syntax: [JSdoc-toolkit tags](https://code.google.com/p/jsdoc-toolkit/w/list) and [Closure Annotations](https://developers.google.com/closure/compiler/docs/js-for-compiler).
+
+Assuming OS X and Homebrew:
+
+	brew install jsdoc-toolkit
+
+For other environments, download the [toolkit JAR](https://code.google.com/p/jsdoc-toolkit/downloads/detail?name=jsdoc_toolkit-2.4.0.zip&can=2&q=) and change the `JSDOC_DIR` path in the `go` script.
+
+	go doc [private]	# add private to include documentation of the private API
+
+### Distribution ###
+
+When updating the DuckDuckGo example, since this wiki uses it, a new archive should be generated using `go export-example`.
+
+Similarly, for tagged releases, an archive with all dependencies should be exported, in order to allow for an easy install in environments with no fully functional NPM (i.e. behind corporate proxies). Such an archive is created by:
+
+	go dist

@@ -21,3 +21,10 @@ Opportunity
 -----------
 
 [Eurogiciel](http://www.eurogiciel.fr/) and [Fabien Massol](http://www.linkedin.com/pub/fabien-massol/0/a62/b63) for giving me the possibility to work on this project for the time it needed.
+
+Inspirations
+------------
+
+Much material was seen and analysed to create this software. Among inspirations were:
+
+- [Dan Cuellar](http://linkedin.com/pub/dan-cuellar/3b/8a3/b57 )’s [Writing Well-Abstracted Self-Testing Automation On Top Of Jell-O](http://www.youtube.com/watch?v=_lJBHx4EE00) speech: reflection importers, “self-test” methods in application code, abstract features with per-platform implementation.

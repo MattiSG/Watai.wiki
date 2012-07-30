@@ -10,6 +10,16 @@ Since the same tests can be run in almost any browser*, any webapp can also easi
 
 _* supported by WebDriver, i.e. practically [all browsers](http://seleniumhq.org/about/platforms.html)_
 
+Strengths
+---------
+
+- Enforcement of a high quality architecture for maintainable tests.
+- Simple cascading configuration makes test sharing across environments very easy.
+- High quality developer documentation (user documentation to come when things are more stabilized). That means you could _actually_ fix things or add functionality and do not have to depend on the original developer.
+- 100% test coverage on models (test runners not covered yet). You can check this with `go coverage`.
+- Out-of-the-box async (AJAX…) support.
+- Helpful error messages.
+
 Limitations
 -----------
 

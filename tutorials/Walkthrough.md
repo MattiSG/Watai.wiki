@@ -90,4 +90,6 @@ _If you found something wrong / frustrating / poorly written in this introductio
 
 You could try to create your own test suite, using the DuckDuckGo example and keeping the **[PDC example](https://github.com/MattiSG/Watai/tree/master/example/PDC)** nearby to see more complex uses. You could also **try to [[run the example with Chrome|Testing-with-Chrome]]**.
 
+If you’re still not sure about Watai or where it should fit in your development process, check out the [[rationale|Rationale]].
+
 [[Go back home|Home]].

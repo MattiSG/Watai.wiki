@@ -39,7 +39,7 @@ For other environments, download the [toolkit JAR](https://code.google.com/p/jsd
 
 ### Distribution ###
 
-When updating the DuckDuckGo example, since this wiki uses it, a new archive should be generated using `go export-example`.
+When updating examples, since this wiki uses some, new archives should be generated using `go export-examples`.
 
 Similarly, for tagged releases, an archive with all dependencies should be exported, in order to allow for an easy install in environments with no fully functional NPM (i.e. behind corporate proxies). Such an archive is created by:
 

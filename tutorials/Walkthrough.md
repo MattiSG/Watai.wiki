@@ -88,7 +88,7 @@ Ok, this was a small test suite, but it was enough to see all components of one 
 
 _If you found something wrong / frustrating / poorly written in this introduction, please [fork and create a pull request](https://github.com/MattiSG/Watai/) or [create an issue](https://github.com/MattiSG/Watai/issues)_  :)
 
-You could try to create your own test suite, using the DuckDuckGo example and keeping the **[PDC example](https://github.com/MattiSG/Watai/tree/master/example/PDC)** nearby to see more complex uses. You could also **try to [[run the example with Chrome|Testing-with-Chrome]]**.
+You could try to create your own test suite, using the DuckDuckGo example and keeping the **[PDC example](https://github.com/MattiSG/Watai/tree/master/example/PDC)** ([download it](https://github.com/MattiSG/Watai/wiki/tutorials/Watai-DuckDuckGo-example.zip)) nearby to see more complex uses. You could also try to **[[run the example with Chrome|Testing-with-Chrome]]**.
 
 If you’re still not sure about Watai or where it should fit in your development process, check out the [[rationale|Rationale]].
 

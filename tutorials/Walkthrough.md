@@ -49,9 +49,9 @@ To present what feature (expected behavior) you are testing exactly, associate a
 
 The second expected key in a Feature is `scenario`. Its value must be an array.
 
-The first line is simply a call to the action we defined in the `SearchBarWidget`: we are going to `searchFor` a term, `LookupTerm` (we’ll explain a bit later where it comes from, consider it defined). The only potentially tricky thing to note is that the referenced function is not to be called directly (`()`), and that parameters are listed as array elements. If you need to pass several parameters, embed them in an array (`[ arg1, arg2, … ]`).
+The first line is simply a call to the action we defined in the `SearchBarWidget`: we are going to `searchFor` a term, `LookupTerm` (we’ll explain a bit later where it comes from, consider it defined). The only potentially tricky thing to note is that the referenced function is not to be called directly (`()`), and that parameters are listed as array items.
 
-You can defined as many **steps** in a scenario as you want, a step being, like here, an action and its parameters, or a custom function, or a state definition.
+You can define as many **steps** in a scenario as you want, a step being, like here, an action and its parameters, or a custom function, or a state definition.
 
 ### Assertions: State definitions ###
 

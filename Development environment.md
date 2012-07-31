@@ -44,3 +44,9 @@ When updating examples, since this wiki uses some, new archives should be genera
 Similarly, for tagged releases, an archive with all dependencies should be exported, in order to allow for an easy install in environments with no fully functional NPM (i.e. behind corporate proxies). Such an archive is created by:
 
 	go dist
+
+### Publication ###
+
+When a new version is ready to be published, the `publish` command will update, tag and push submodules and main repository, and publish with NPM.
+
+	go publish <version> <message>

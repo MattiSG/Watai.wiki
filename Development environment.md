@@ -17,6 +17,10 @@ Test runner: [Mocha](http://visionmedia.github.com/mocha/).
 
 	go test
 
+You can execute a subset of tests only if you're working on a specific part. For example, considering you're adding tests to controllers:
+
+	go test [--watch] controller
+
 ### Coverage ###
 
 Test coverage analysis: Mocha + [JScoverage](https://github.com/visionmedia/node-jscoverage).

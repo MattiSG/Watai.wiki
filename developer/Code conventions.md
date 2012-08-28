@@ -58,3 +58,8 @@ Minimal acceptable documentation for a method is all of:
 - if any can be raised, exception types and reasons for throwing.
 
 Use [JSdocToolkit tags](https://code.google.com/p/jsdoc-toolkit/wiki/TagReference) with [Markdown](http://daringfireball.net/projects/markdown/) syntax. Follow the [Google Closure annotations reference](https://developers.google.com/closure/compiler/docs/js-for-compiler) for types.
+
+Tests
+-----
+
+The goal is to have 100% test coverage. Unless a method is trivial, its acceptance into the mainline will be bound to proper unit test coverage. See [[Development environment]] for details one how to write and execute tests, and check coverage.

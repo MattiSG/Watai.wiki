@@ -37,7 +37,7 @@ Open the `SearchBarWidget` file: there is once again the `elements` hash, but th
 Features
 --------
 
-So, we have now defined all needed elements and actions for our scenario. However, we have not yet told how those pieces fit together, nor what exactly we are going to check. This is defined in **Features**. Let’s look at the `ZeroClickFeature` file.
+So, we have now defined all needed elements and actions for our scenario. However, we have not yet told how those pieces fit together, nor what exactly we are going to check. This is defined in **Features**. Let’s look at the `1 - ZeroClickFeature` file.
 
 ### Test definition: Description ###
 
@@ -62,6 +62,12 @@ Assertions in Watai are implicit. That is, you won’t have to `assert` anything
 A **state definition** is simply a hash where keys reference some Widgets’ elements, and the corresponding values are expected content of the given element.
 
 The only tricky thing is that you cannot have an _actual_ reference as a key, only a string; so, remember to quote the keys when defining states.
+
+### Naming ###
+
+You may have noticed the `1 - ` prefix of the feature filename. Such indices are needed for Watai to determine dependencies. Currently, there is no support for complex dependencies, so your test suite has to be a linear scenario. To make that scenario explicit, feature filenames have to be prefixed with their index.
+
+This also means you can quickly exclude a feature from being evaluated by renaming it to something like `x4 - MyFourthFeature.js`, without anything else. Indices don't have to be continuous, i.e. you may have features 1, 2, 3 and 5 without any harm.
 
 Data
 ----

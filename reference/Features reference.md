@@ -1,6 +1,11 @@
 Features reference
 ==================
 
+Naming
+------
+
+Feature files have to start with a numerical (positive integer) index, and end with `Feature.js`.
+
 State descriptions
 ------------------
 

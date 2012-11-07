@@ -60,6 +60,17 @@ Similarly, for tagged releases, an archive with all dependencies should be expor
 
 Unless you're an administrator of the main repository, you typically won't need this command.
 
+Shrinkwrap
+----------
+
+If you ever update or add a module, you will need to update the [NPM shrinkwrap](https://npmjs.org/doc/shrinkwrap.html) file to lock down dependencies versions (Ruby folks, this is the same as a `Gemfile.lock`).
+
+To do so, simply `cd` to your Watai clone and type:
+
+	npm shrinkwrap
+
+However, when committing, you will notice in the diff that many dependencies are added, not only the ones you added yourself. These are the developer dependencies, and **should never be committed**. Discard the hunk before committing the `npm-shrinkwrap.json` file.
+
 Merging your changes
 --------------------
 

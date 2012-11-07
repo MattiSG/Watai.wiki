@@ -1,9 +1,83 @@
 Configuration reference
 =======================
 
-`quit`
-------
+Configuration files are typically associated with a test suite, and contain a JavaScript hash that defines the behaviour of Watai when the suite will be executed.
+
+Formats
+-------
+
+The file format may be one of:
+
+- JSON (`config.json`): in such a case, it must be [**valid JSON**](http://jsonlint.com/), i.e. without comments, with double quotes only, and without any evaluation.
+- JavaScript module (`config.js`): if you need code evaluation (or comments), write your configuration file as a JavaScript file whose `module.exports` object is set to a configuration hash. Simply store your hash in some variable, and then assign it to the magic variable `module.exports`.
+
+Location
+--------
+
+Configuration is handled in a cascade, which means you can define details at different levels, and share some setup between different test suites.
+
+Configuration files are loaded, if found, in the following order:
+
+- test suite root (the folder you pass to Watai as a parameter);
+- …all the way up to your `$HOME` folder;
+- in the `$HOME/.watai` folder;
+- then, defaults are loaded (from `<Watai install>/src/`).
+
+### Best practice ###
+
+Thanks to this configuration system, it is easy to properly separate concerns. Let's consider the following setup:
+
+- A folder holding all test suites for a given webapp stores the app-specific elements in a `config.json` file, such as the base URL and the browser to use for testing.
+- If you have many tests, you may spread them across several subfolders. Those would probably redefine the base URL of the page at which they start their tests.
+- Then, host-specific configuration should be written in `$HOME/.watai/config.json` and not versioned. “Host-specific” configuration are things such as the location of the browser binaries, and whether the browsers should be killed in case of a failure. This allows you to clone the same code and, for example, use different binaries locations and policies for your continuous integration server than your development machines.
+
+Contents
+--------
+
+The following keys may be set in a configuration file. The description beneath each of them describes the value that it should map to.
+
+### Basics ###
+
+#### `baseURL` ####
+
+A string containing the URL that will be first loaded by the spawned browser before starting executing the scenarios.
+
+#### `driverCapabilities` ####
+
+A hash that more or less precisely defines which browser you want to run the test in. See all possible values on the [Selenium documentation](http://code.google.com/p/selenium/wiki/DesiredCapabilities).
+
+The most important element to specify is the `browserName` key. You may set this to `firefox` (default), `chrome`, `safari`, and so on… As long as the named browser is installed on the machine that runs the Selenium server, and that it has an adapter for Selenium to use it, it will be accessible.
+
+#### `timeout` ####
+
+A number of milliseconds that tells Watai how long it should keep on trying whenever a page seems to fail the described scenarios before considering it is an actual failure.
+
+It may be tempting to set this to a really small amount, but remember that you don't want all your tests to fail whenever your internet connectivity is a bit worse than usual…  :)
+
+### Tuning ###
+
+#### `views` ####
+
+An array of strings, each of which specifies a view that should be used be used to report on tests advancement.
+
+Currently, three views are available:
+
+- `CLI`: animated and UTF-nicey (with fallback for Windows) output. Best for development machines, when you stare at your screen hoping all your tests pass.
+- `Growl`: if you have [Growl](https://npmjs.org/package/growl) (or any [supported equivalent](https://npmjs.org/package/growl)), will notify you with tests results after they are all executed.
+- `Dots`: outputs a series of characters, one per test: `.` for a pass, `F` for a failure and detailed reports on `stderr` if a failure arises. Useful for CI.
+
+The default is `[ 'CLI', 'Growl' ]`, which means both the interactive console view and Growl notifications are used.
+
+#### `quit` ####
 
 Defines under which conditions the driver and browser should be quit.
 
-Can be one of `"always"`, `"on success"`, `"never"`.
+Can be one of:
+
+- `"always"` (default): exits the browser under any conditions (except when Watai is killed manually).
+- `"on success"`: will let the browser open if failures occur, giving you the opportunity to interact with the browser, possibly open an inspector, to investigate the problem further.
+- `"never"`: will always let the browser open. This is probably not a good idea unless you have some automated cleanup that `killall`s browsers after some time.
+
+#### `seleniumServerURL` ####
+
+The URL at which your Selenium server can be found. You don't need to set this if you use the default setup the installation procedure described.

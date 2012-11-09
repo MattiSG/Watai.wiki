@@ -21,7 +21,7 @@ Configuration files are loaded, if found, in the following order:
 - test suite root (the folder you pass to Watai as a parameter);
 - …all the way up to your `$HOME` folder;
 - in the `$HOME/.watai` folder;
-- then, defaults are loaded (from `<Watai install>/src/`).
+- then, defaults are loaded.
 
 ### Best practice ###
 

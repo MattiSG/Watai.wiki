@@ -24,17 +24,17 @@ The following commands will then be available.
 
 Test runner: [Mocha](http://visionmedia.github.com/mocha/).
 
-	go test
+	./go test
 
 You can execute a subset of tests only if you're working on a specific part. For example, considering you're adding tests to controllers:
 
-	go test [--watch] controller
+	./go test [--watch] controller
 
 ### Coverage ###
 
 Test coverage analysis: Mocha + [JScoverage](https://github.com/visionmedia/node-jscoverage).
 
-	go coverage
+	./go coverage
 
 ### Documentation generation ###
 
@@ -48,7 +48,7 @@ Assuming OS X and Homebrew:
 
 For other environments, download the [toolkit JAR](https://code.google.com/p/jsdoc-toolkit/downloads/detail?name=jsdoc_toolkit-2.4.0.zip&can=2&q=) and change the `JSDOC_DIR` path in the `go` script.
 
-	go doc [private]	# add private to include documentation of the private API
+	./go doc [private]	# add private to include documentation of the private API
 
 ### Distribution ###
 
@@ -56,7 +56,7 @@ When updating examples, since this wiki uses some, new archives should be genera
 
 Similarly, for tagged releases, an archive with all dependencies should be exported, in order to allow for an easy install in environments with no fully functional NPM (i.e. behind corporate proxies). Such an archive is created by:
 
-	go dist
+	./go dist
 
 Unless you're an administrator of the main repository, you typically won't need this command.
 

@@ -1,7 +1,7 @@
 Watai
 =====
 
-Watai (temporary name) is a **declarative, bottom-up BDD, full-stack web testing** framework. _[[Wanna yell “Bingo”?|Definition]]_
+Watai is a **declarative, bottom-up BDD, full-stack web testing** framework. _[[Wanna yell “Bingo”?|Definition]]_
 
 It is both a test runner engine (i.e. it executes tests) and a set of architectural patterns to make you write **maintainable**, **solid** end-to-end (GUI) tests for browsers.
 

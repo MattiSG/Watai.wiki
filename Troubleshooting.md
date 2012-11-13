@@ -46,13 +46,13 @@ That is, assuming the browser you are asking for is actually installed on the se
 
 #### Is the browser installed? ####
 
-If not, install it.
+If not, install it. Remember, it has to be installed _on the machine that is running the `selenium-standalone` JAR.
 
 #### Is the browser in a non-default location? ####
 
 You can specify where to look for browsers through some keys in the `config` file:
 
-* For FireFox: `firefox_binary`.
+* For Firefox: `firefox_binary`.
 * For Chrome: `'chrome.binary'`.
 
 In both cases, you should specify the path for the _binary_ (i.e. OS X users, not the `.app`, the `.app/Contents/MacOS/<bin>`), as a string.
@@ -62,7 +62,7 @@ The `watai` command is not defined
 
 ### Symptom ###
 
-When trying to run `watai some/test/suite`, the command line interpreter complains that `watai: command not found`.
+When trying to run `watai some/test/suite`, your command line interpreter complains that `watai: command not found`.
 
 ### Reason ###
 

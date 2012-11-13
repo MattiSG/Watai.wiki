@@ -83,7 +83,7 @@ To run a test suite, simply use `watai` and pass it paths to folders containing 
 
 _The following assumes you have Firefox installed. If not, [do it now](https://www.mozilla.org/firefox/). If you don’t want to install Firefox, read how to [[test with Chrome|Testing-with-Chrome]], for example._
 
-	watai path/to/downloaded/Watai-DuckDuckGo-example/`.
+	watai path/to/downloaded/Watai-DuckDuckGo-example/
 
 ➥ If there’s any problem (did you start the Selenium server?), don’t despair and check the [[troubleshooting guide|Troubleshooting]], there should be an easy fix  :)
 
@@ -92,10 +92,11 @@ Conclusion
 
 Ok, this was a small test suite, but it was enough to see all components of one with Watai!
 
-_If you found something wrong / frustrating / poorly written in this introduction, please [fork and create a pull request](https://github.com/MattiSG/Watai/) or [create an issue](https://github.com/MattiSG/Watai/issues)_  :)
-
 You could try to create your own test suite, using the DuckDuckGo example and keeping the **[PDC example](https://github.com/MattiSG/Watai/tree/master/example/PDC)** ([download it](https://github.com/MattiSG/Watai/wiki/tutorials/Watai-DuckDuckGo-example.zip)) nearby to see more complex uses. You could also try to **[[run the example with Chrome|Testing-with-Chrome]]**.
 
 If you’re still not sure about Watai or where it should fit in your development process, check out the [[rationale|Rationale]].
+
+_If you found something wrong / frustrating / poorly written in this introduction, please [fork and create a pull request](https://github.com/MattiSG/Watai/) or [create an issue](https://github.com/MattiSG/Watai/issues)_  :)
+
 
 [[Go back home|Home]].

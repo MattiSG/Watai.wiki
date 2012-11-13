@@ -24,5 +24,4 @@ Where to go next?
 
 ### Development ###
 
-* [[Roadmap]]
 * [[Credits]]

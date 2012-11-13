@@ -22,6 +22,13 @@ Where to go next?
 * [[Walkthrough]]
 * [[Troubleshooting]]
 
+### Reference ###
+
+* [[Features syntax and usage|Features]]
+* Widgets syntax and usage — _TODO_
+* Data files syntax and usage — _TODO_
+* [[Configuration files syntax and usage|Configuration]]
+
 ### Development ###
 
 * [[Credits]]

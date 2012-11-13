@@ -31,4 +31,5 @@ Where to go next?
 
 ### Development ###
 
+* [[Contribution guide]]
 * [[Credits]]

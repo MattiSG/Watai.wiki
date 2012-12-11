@@ -28,6 +28,7 @@ Where to go next?
 * Widgets syntax and usage — _TODO_
 * Data files syntax and usage — _TODO_
 * [[Configuration files syntax and usage|Configuration]]
+* [[Exit codes]]
 
 ### Development ###
 

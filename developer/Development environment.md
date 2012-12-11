@@ -19,6 +19,16 @@ You can execute a subset of tests only if you're working on a specific part. For
 
 	./go test [--watch] controller
 
+You may actually pass any Mocha options to `go`, as it simply wraps Mocha to avoid loading everything in the `test` folder.
+
+### Exhaustive mode ###
+
+Since some tests are long and very little prone to fail suddenly (notably exit codes checks), they are not executed in the default `test` command.
+
+To execute all tests, including the longer ones, to ensure no regression was made, use the `--exhaustive` option:
+
+	./go test --exhaustive
+
 Coverage
 --------
 

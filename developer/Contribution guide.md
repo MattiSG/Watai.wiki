@@ -36,7 +36,7 @@ Merging your changes
 
 Once your changes are ready, i.e. you made sure:
 
-1. You didn't break anything (with `./go test`).
+1. You didn't break anything (with `./go test --exhaustive`).
 2. You tested them properly (with `./go coverage`).
 3. You cleanly documented the new code (with `./go doc private`).
 

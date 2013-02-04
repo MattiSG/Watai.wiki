@@ -16,7 +16,7 @@ Indices don't have to be continuous, i.e. you may have features 1, 2, 3 and 5 wi
 
 Separate the names of your features from their prefixes with a dash, such as `1 - MyFirstFeature.js`, `2 - MySecondFeature.js`… prefix of the feature filename.
 
-You can quickly exclude a feature from being evaluated by renaming it to something like `x4 - MyFourthFeature.js`, without anything else.
+You can quickly exclude a feature from being evaluated by renaming it to something like `(pending) 4 - MyFourthFeature.js`, without anything else.
 
 Description
 -----------
@@ -32,9 +32,7 @@ A feature scenario is an array of **steps**, stored in the `scenario` key of the
 
 Any Widget action (functions defined in widgets) may be referenced as a step.
 
-These functions **must not be called**, they have to simply be referenced.
-
-Parameters to an action step are simply listed in the scenario array, after the method they are to be passed to.
+These functions have to be called, just like you would any JavaScript code.
 
 Example:
 
@@ -52,12 +50,11 @@ Example:
 	{
 		description: 'Writes something to a field',
 		scenario: [
-			MyWidget.write,	// the action is only referenced, not called
-			'something'		// the parameter that will be passed to the `write` action when it is called
+			MyWidget.write('something')
 		]
 	}
 
-If you need to pass several parameters, simply list them one after the other (`scenario: [ action, arg1, arg2, … ]`).
+_Advanced note:_ even though it looks like you're calling the action directly, it is just syntactic sugar through a [partial application](http://en.wikipedia.org/wiki/Partial_application). Indeed, when scenarios are parsed, the WebDriver context is not yet available. Widgets prepare your actions so that you may call them in scenarios, but calling them here only binds the actual action to the given arguments.
 
 ### State description step ###
 
@@ -88,6 +85,7 @@ Values of state descriptors may be one of the following:
 - A String against which the textual content (or the `value` attribute for inputs) will be matched (exact match).
 - A RegExp against which the textual content (or the `value` attribute for inputs) will be matched.
 - A Boolean defining mandatory presence (`true`) or mandatory absence (`false`) from the user-visible DOM.
+- A Function returning a truthy value to pass, or a falsy value to fail; it may also return a promise, in which one of the callbacks may throw to reject the promise, thus failing the match. A state descriptor function will be passed a reference to the WebDriver Element referenced by its key.
 
 #### Options ####
 
@@ -101,4 +99,4 @@ If the content of an element changes to a value other than the expected one (bef
 
 You may also reference any custom function, either defined inline or referenced from a Data file, as a scenario step.
 
-Calling and arguments passing constraints are the same as for action steps (see above).
+By contrast with action steps, custom functions must not be called directly (unless they return a function you want to evaluate when the step is hit, of course…).

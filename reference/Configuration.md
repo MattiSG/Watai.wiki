@@ -78,6 +78,12 @@ Can be one of:
 - `"on success"`: will let the browser open if failures occur, giving you the opportunity to interact with the browser, possibly open an inspector, to investigate the problem further.
 - `"never"`: will always let the browser open. This is probably not a good idea unless you have some automated cleanup that `killall`s browsers after some time.
 
+#### `name` ####
+
+The name of the suite defaults to the containing folder's name. If you want to set it explicitly, simply specify it as a string in this configuration key.
+
+### Advanced ###
+
 #### `seleniumServerURL` ####
 
 The URL at which your Selenium server can be found. You don't need to set this if you use the default setup the installation procedure described.

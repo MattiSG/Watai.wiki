@@ -12,8 +12,13 @@ Configuration keys
 
 The delay, in milliseconds, between each retry in case of feature steps failures that happen before the end of the timeout.
 
-#### logLevel ####
+#### `log` ####
 
-A hash with two supported keys: `suites` and `steps`, that define how verbose the loggers for each category will be. The difference between the categories is a bit blurry at the moment, and they are not overridden by user-level configuration files, only in the main `config.js`. This is currently more of a “debug mode” trigger.
+Defines the logging levels and transports.
 
-Allowed levels are `"none"`, `"debug"`, `"warn"`, `"info"`, `"verbose"`, `"silly"`.
+Each key contains the associated [Winston](https://github.com/flatiron/winston#README) setup hash.
+
+The available categories are:
+
+- `init`: information about Watai initialization; useful only if you want to debug Watai itself.
+- `load`: information about loading and parsing of suite files.

@@ -81,3 +81,14 @@ Can be one of:
 #### `seleniumServerURL` ####
 
 The URL at which your Selenium server can be found. You don't need to set this if you use the default setup the installation procedure described.
+
+#### `log` ####
+
+Defines the logging levels and transports.
+
+Each key contains the associated [Winston](https://github.com/flatiron/winston#README) setup hash.
+
+The available categories are:
+
+- `init`: information about Watai initialization; useful only if you want to debug Watai itself.
+- `load`: information about loading and parsing of suite files.

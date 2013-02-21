@@ -34,9 +34,9 @@ Any Widget action (functions defined in widgets) may be referenced as a step.
 
 These functions have to be called, just like you would any JavaScript code.
 
-Example:
+#### Example ####
 
-- in `MyWidget.js`:
+	// in `MyWidget.js`
 
 	{
 		elements: { myField: { id: 'field' } },
@@ -45,7 +45,7 @@ Example:
 		}
 	}
 
-- in `1 - MyFeature.js`:
+	// in `1 - MyFeature.js`
 
 	{
 		description: 'Writes something to a field',
@@ -54,7 +54,10 @@ Example:
 		]
 	}
 
-_Advanced note:_ even though it looks like you're calling the action directly, it is just syntactic sugar through a [partial application](http://en.wikipedia.org/wiki/Partial_application). Indeed, when scenarios are parsed, the WebDriver context is not yet available. Widgets prepare your actions so that you may call them in scenarios, but calling them here only binds the actual action to the given arguments.
+#### Advanced note ####
+
+> Even though it looks like you're calling the action directly, it is just syntactic sugar through a [partial application](http://en.wikipedia.org/wiki/Partial_application).
+> Indeed, when scenarios are parsed, the WebDriver context is not yet available. Widgets prepare your actions so that you may call them in scenarios, but calling them here only binds the actual action to the given arguments.
 
 ### State description step ###
 
@@ -66,15 +69,15 @@ Any hash in a scenario will be interpreted as a state description. Each key/valu
 
 State descriptors have **element selectors** as keys. That is, a String that selects an element inside an existing widget.
 
-Example:
+##### Example #####
 
-- in `MyWidget.js`:
+	// in MyWidget.js
 
 	{
 		elements: { myField: { id: 'field' } }
 	}
 
-- corresponding state descriptor key: `'MyWidget.myField'`.
+The corresponding state descriptor key is `'MyWidget.myField'`.
 
 Remember that keys have to be strings and, as they contain dots, will need to be quoted for the JavaScript parser to allow them.
 
@@ -99,4 +102,4 @@ If the content of an element changes to a value other than the expected one (bef
 
 You may also reference any custom function, either defined inline or referenced from a Data file, as a scenario step.
 
-By contrast with action steps, custom functions must not be called directly (unless they return a function you want to evaluate when the step is hit, of course…).
+By contrast with action steps, custom functions must not be called directly (unless they return a function you want to evaluate when the step is hit, of course).

@@ -58,15 +58,20 @@ It may be tempting to set this to a really small amount, but remember that you d
 
 #### `views` ####
 
-An array of strings, each of which specifies a view that should be used be used to report on tests advancement.
+An array of strings, each of which specifies a view that should be used be used to report on tests advancement. Views are not mutually exclusive, they should be seen as “pieces” that you can mix to best fit your workflow and expected level of detail.
 
-Currently, three views are available:
+Currently, the following views are available:
 
 - `CLI`: animated and UTF-nicey (with fallback for Windows) output. Best for development machines, when you stare at your screen hoping all your tests pass.
 - `Growl`: if you have [Growl](https://npmjs.org/package/growl) (or any [supported equivalent](https://npmjs.org/package/growl)), will notify you with tests results after they are all executed.
 - `Dots`: outputs a series of characters, one per test: `.` for a pass, `F` for a failure and detailed reports on `stderr` if a failure arises. Useful for CI.
+- `Instafail`: logs failures as they arrive. Useful in combination with the `Dots` view for long tests on CI environments.
+- `PageDump`: dumps the whole page source at the end of the test in case the first feature fails. Useful if you often have server failures.
+- _`Flow`: experimental “realtime” view of all steps and evaluations results._
 
 The default is `[ 'CLI', 'Growl' ]`, which means both the interactive console view and Growl notifications are used.
+
+A good default for CI environments could be `[ 'Dots', 'Instafail' ]`.
 
 #### `quit` ####
 

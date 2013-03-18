@@ -7,7 +7,3 @@ A list of experimental / developer-level features, setups and anything.
 
 Configuration keys
 ------------------
-
-#### matchTriesDelay ####
-
-The delay, in milliseconds, between each retry in case of feature steps failures that happen before the end of the timeout.

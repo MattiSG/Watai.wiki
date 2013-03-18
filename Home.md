@@ -33,4 +33,5 @@ Where to go next?
 ### Development ###
 
 * [[Contribution guide]]
+* [[Application setup reference|Setup]]
 * [[Credits]]

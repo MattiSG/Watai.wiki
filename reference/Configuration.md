@@ -18,6 +18,7 @@ Configuration is handled in a cascade, which means you can define details at dif
 
 Configuration files are loaded, if found, in the following order:
 
+- CLI-passed values with the `--config` option;
 - test suite root (the folder you pass to Watai as a parameter);
 - …all the way up to your `$HOME` folder;
 - in the `$HOME/.watai` folder;

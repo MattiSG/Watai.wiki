@@ -28,3 +28,9 @@ Inspirations
 Much material was seen and analysed to create this software. Among inspirations were:
 
 - [Dan Cuellar](http://linkedin.com/pub/dan-cuellar/3b/8a3/b57 )’s [Writing Well-Abstracted Self-Testing Automation On Top Of Jell-O](http://www.youtube.com/watch?v=_lJBHx4EE00) speech: reflection importers, “self-test” methods in application code, abstract features with per-platform implementation.
+
+Coworkers
+---------
+
+- [Nicolas Dupont](https://github.com/NicolasDupont) for his pairing and feedback;
+- [Thomas De Bona](https://github.com/FooPixel) for his feedback.

@@ -14,8 +14,10 @@ Configuration
 
 The `config` file exports a hash with two mandatory key-value pairs:
 
-* A `baseURL` that describes the URL at which the test should start.
-* A `driverCapabilities` hash that can contain any key-value pair defined in Selenium’s [DesiredCapabilities](http://code.google.com/p/selenium/wiki/DesiredCapabilities). The most important one is `browserName`. If your Firefox browser is stored in an unusual location, now might be a good time to uncomment the `firefox_binary` key, too  :)
+* `baseURL`, that describes the URL at which the test should start.
+* `browser`, that defines which browser should be used to run the test.
+
+> If your Firefox browser is stored in an unusual location, now might be a good time to specify its path in the `firefox_binary` key of the `driverCapabilities` hash, too  :)
 
 Widgets
 -------

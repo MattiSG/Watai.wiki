@@ -45,17 +45,13 @@ The following keys may be set in a configuration file. The description beneath e
 
 A string containing the URL that will be first loaded by the spawned browser before starting executing the scenarios.
 
-#### `driverCapabilities` ####
+#### `browser` ####
 
-A hash that more or less precisely defines which browser you want to run the test in. See all possible values on the [Selenium documentation](http://code.google.com/p/selenium/wiki/DesiredCapabilities).
+A string defining which browser should be used for the test.
 
-The most important element to specify is the `browserName` key. You may set this to `firefox` (default), `chrome`, `safari`, and so on… As long as the named browser is installed on the machine that runs the Selenium server, and that it has an adapter for Selenium to use it, it will be accessible.
+You may set this to `firefox` (default), `chrome`, `ie`, `safari`, and so on… As long as the named browser is installed on the machine that runs the Selenium server, and that it has a [driver](http://docs.seleniumhq.org/docs/03_webdriver.jsp#selenium-webdriver-s-drivers) for Selenium to use it, it will be accessible.
 
-#### `timeout` ####
-
-A number of milliseconds that tells Watai how long it should keep on trying whenever a page seems to fail the described scenarios before considering it is an actual failure.
-
-It may be tempting to set this to a really small amount, but remember that you don't want all your tests to fail whenever your internet connectivity is a bit worse than usual…  :)
+> This is actually a shortcut for predefined sets of `driverCapabilities` hashes, so if you need anything more specific, such as a version number, a platform, deactivating JavaScript… check out the `driverCapabilities` config key.
 
 ### Tuning ###
 
@@ -76,6 +72,12 @@ The default is `[ 'CLI', 'Growl' ]`, which means both the interactive console vi
 
 A good default for CI environments could be `[ 'Dots', 'Instafail' ]`.
 
+#### `timeout` ####
+
+A number of milliseconds that tells Watai how long it should keep on trying whenever a page seems to fail the described scenarios before considering it is an actual failure.
+
+It may be tempting to set this to a really small amount, but remember that you don't want all your tests to fail whenever your internet connectivity is a bit worse than usual…  :)
+
 #### `quit` ####
 
 Defines under which conditions the driver and browser should be quit.
@@ -89,6 +91,10 @@ Can be one of:
 #### `name` ####
 
 The name of the suite defaults to the containing folder's name. If you want to set it explicitly, simply specify it as a string in this configuration key.
+
+#### `driverCapabilities` ####
+
+A hash that more or less precisely defines which browser you want to run the test in. See all possible values on the [Selenium documentation](http://code.google.com/p/selenium/wiki/DesiredCapabilities).
 
 ### Advanced ###
 

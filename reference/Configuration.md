@@ -43,7 +43,27 @@ The following keys may be set in a configuration file. The description beneath e
 
 #### `baseURL` ####
 
-A string containing the URL that will be first loaded by the spawned browser before starting executing the scenarios.
+In its simplest form, a string containing the URL that will be first loaded by the spawned browser before starting executing the scenarios.
+
+**Example:**
+
+	baseURL: 'http://0.0.0.0:3000/'
+
+**Protip**: it may also be an [URL object](http://nodejs.org/docs/v0.8.16/api/url.html#url_url), as specified by the Node core `url` module.
+
+This means you can override some parts of the target URL through cascades, or at call-time with the [[`--config` option|Options]].
+
+**Example:**
+
+	// test/integration/config.js
+	baseURL: 'http://0.0.0.0:3000/'
+
+	// test/integration/components/config.js
+	baseURL: { path: '/catalog/index' }	// will target all suites in the `components` folder at `http://0.0.0.0:3000/catalog/index`
+
+Or, at call time:
+
+	watai test/integration --config '{ "baseURL": { "port": 3030 } }'	# execute the test suite on a different target
 
 #### `browser` ####
 

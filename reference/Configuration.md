@@ -123,3 +123,7 @@ A hash that more or less precisely defines which browser you want to run the tes
 The URL at which your Selenium server can be found, as a String or as an [URL object](http://nodejs.org/docs/v0.8.16/api/url.html#url_url), as specified by the Node core `url` module (see the `baseURL` key documentation for more details).
 
 You don't need to set this if you use the default setup the installation procedure described.
+
+#### `tags` ####
+
+If you run your tests with a Selenium server that logs runs and supports tags, such as SauceLabs, you can tag a suite with an array of strings to make it easier to find run results.

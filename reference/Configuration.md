@@ -127,3 +127,21 @@ You don't need to set this if you use the default setup the installation procedu
 #### `tags` ####
 
 If you run your tests with a Selenium server that logs runs and supports tags, such as SauceLabs, you can tag a suite with an array of strings to make it easier to find run results.
+
+
+Async config
+------------
+
+If you need to fetch some configuration elements from somewhere else, for example with filesystem interaction, you might encounter a situation where you need to specify configuration elements asynchronously.
+
+Any configuration element may also be a function, ready to compute one of the values documented above.
+Such a configuration function may either synchronously returning the value to use in its place, or asynchronously compute it. In this case, it takes a callback as first parameter, passing it the result once it's ready.
+
+**Example:**
+
+	name: function(done) {	// notice the callback parameter: you'll need to call it to signal that your config element is ready
+		require('child_process').exec('git describe --tags', function(err, stdout, stderr) {	// asynchronously obtain last git tag
+			done('My super project, at version ' + stdout);	// send the config element value, to be used as the name of the suite
+		});
+	}
+

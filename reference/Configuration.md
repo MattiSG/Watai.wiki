@@ -128,6 +128,11 @@ You don't need to set this if you use the default setup the installation procedu
 
 If you run your tests with a Selenium server that logs runs and supports tags, such as SauceLabs, you can tag a suite with an array of strings to make it easier to find run results.
 
+#### `bail` ####
+
+If set to `true`, then tests will stop after the first failing feature.
+This can be useful if you have long tests where failing at one step has a high probability of preventing all later tests to bring any useful information.
+
 
 Async config
 ------------

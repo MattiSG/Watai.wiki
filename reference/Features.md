@@ -39,7 +39,7 @@ These functions have to be called, just like you would any JavaScript code.
 	// in `MyWidget.js`
 
 	{
-		elements: { myField: { id: 'field' } },
+		myField: '#field',
 		write: function write(text) {
 			return this.field = text;
 		}
@@ -73,9 +73,8 @@ State descriptors have **element selectors** as keys. That is, a String that sel
 
 	// in MyWidget.js
 
-	{
-		elements: { myField: { id: 'field' } }
-	}
+	myField: '#field',
+	…
 
 The corresponding state descriptor key is `'MyWidget.myField'`.
 

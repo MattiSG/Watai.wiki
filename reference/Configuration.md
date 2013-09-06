@@ -124,9 +124,15 @@ The URL at which your Selenium server can be found, as a String or as an [URL ob
 
 You don't need to set this if you use the default setup the installation procedure described.
 
-#### `tags` ####
+##### Authentication #####
 
-If you run your tests with a Selenium server that logs runs and supports tags, such as SauceLabs, you can tag a suite with an array of strings to make it easier to find run results.
+Authentication is handled through the [`auth` key](http://nodejs.org/docs/latest/api/url.html#url_url), or through the `http://<username:password>@<server>/…` syntax.
+
+#### Metadata ####
+
+The `tags` and `build` keys are parsed and sent to the Selenium server.
+
+That means, if you run your tests with a Selenium server that logs runs and supports tags, such as SauceLabs, you can tag a suite with an array of strings to make it easier to find run results.
 
 #### `bail` ####
 

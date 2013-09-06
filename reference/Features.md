@@ -1,7 +1,7 @@
 Features reference
 ==================
 
-A Feature is a hash containing two keys: `description` and `scenario`.
+A Feature is a map with two keys: `description` and `scenario`.
 
 File naming
 -----------
@@ -38,21 +38,17 @@ These functions have to be called, just like you would any JavaScript code.
 
 	// in `MyWidget.js`
 
-	{
-		myField: '#field',
-		write: function write(text) {
-			return this.field = text;
-		}
+	myField: '#field',
+	write: function write(text) {
+		return this.field = text;
 	}
 
 	// in `1 - MyFeature.js`
 
-	{
-		description: 'Writes something to a field',
-		scenario: [
-			MyWidget.write('something')
-		]
-	}
+	description: 'Writes something to a field',
+	scenario: [
+		MyWidget.write('something')
+	]
 
 #### Advanced note ####
 

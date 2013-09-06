@@ -1,7 +1,7 @@
 Configuration reference
 =======================
 
-Configuration files are typically associated with a test suite, and contain a JavaScript hash that defines the behaviour of Watai when the suite will be executed.
+Configuration files define the behaviour of Watai, either for a specific suite or for multiple ones.
 
 Formats
 -------
@@ -9,7 +9,7 @@ Formats
 The file format may be one of:
 
 - JSON (`config.json`): in such a case, it must be [**valid JSON**](http://jsonlint.com/), i.e. without comments, with double quotes only, and without any evaluation.
-- JavaScript module (`config.js`): if you need code evaluation (or comments), write your configuration file as a JavaScript file whose `module.exports` object is set to a configuration hash. Simply store your hash in some variable, and then assign it to the magic variable `module.exports`.
+- JavaScript as a [RequireJS](http://www.requirejs.org/) module (`config.js`): if you need code evaluation (or comments), write your configuration file as a JavaScript file whose `module.exports` object is set to a configuration hash. Simply assign your hash to the magic variable `module.exports`.
 
 Location
 --------

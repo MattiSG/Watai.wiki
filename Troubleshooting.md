@@ -1,3 +1,20 @@
+Clicking on an element generates an action with Chrome, but not with Firefox
+----------------------------------------------------------------------------
+
+### Symptom ###
+
+On the same test suite, in a feature containing actions that click on some elements, events are fired under Chrome but do not seem to be fired when executing the suite with Firefox.
+
+### Reason ###
+
+The Firefox driver needs the elements on which events are attached to be clicked directly, while Chrome uses the selector you give to compute the coordinates, and clicks the first element that is found at those coordinates.
+
+### Solution ###
+
+Make your selector more specific, so that it explicitly targets the element that has event listeners attached, or one of its descendants.
+This might for example mean adding ` a` at the end of a CSS selector instead of targeting its parent.
+
+
 The `watai` command is not defined
 ----------------------------------
 

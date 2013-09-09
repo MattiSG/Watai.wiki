@@ -1,33 +1,18 @@
-I get `ENOENT` or `ECONNREFUSED` errors whenever I try to execute a test
-------------------------------------------------------------------------
+The `watai` command is not defined
+----------------------------------
 
 ### Symptom ###
 
-When running the program or executing its tests, you get one of the following errors:
+When trying to run `watai some/test/suite`, your command line interpreter complains that `watai: command not found`.
 
-	Error: Unable to send request: getaddrinfo ENOENT
-	Error: Unable to send request: connect ECONNREFUSED
-	
 ### Reason ###
-	
-This means the Selenium server could not be reached. That server is responsible for forwarding automation instructions to managed browsers. If it is not available, WebDriverJS will exit brutally with the above error.
 
-### Solutions ###
+You probably did not install Watai globally, and did not try to use `watai` in the same session as when you defined the alias during the installation.
 
-#### Is the Selenium server running? ####
+### Solution ###
 
-You can check whether the server is available by accessing `127.0.0.1:4444/wd/hub` in a browser. If no page is displayed, then the server is not started (or you configured it differently, see step 2).
+Read the [installation procedure](https://github.com/MattiSG/Watai/#global-install-easiest) again, and either install globally or run the `alias` / `doskey` command again to have the shortcut available in the current session.
 
-If you don’t have the Selenium _standalone server_, [download it](https://code.google.com/p/selenium/downloads/list) (_server-standalone_, ok?) and start it in the background:
-
-	java -jar path/to/downloaded/selenium-standalone.jar &
-
-
-#### Is the Selenium server properly accessed? ####
-
-If you're sure the server JAR has been started up, but it can't be reached, then it could be that its URL is improperly set up.
-
-The default connection URL is the default one provided by the server, i.e. `127.0.0.1:4444/wd/hub`. If you configured Selenium otherwise, or have an IPv6-only network, or whatever else, you have to override this value in the `config` file, at the `seleniumServerURL` key.
 
 Selenium complains it can’t find the browser I asked for
 --------------------------------------------------------
@@ -55,19 +40,36 @@ You can specify where to look for browsers through some keys in the `config` fil
 * For Firefox: `firefox_binary`.
 * For Chrome: `'chrome.binary'`.
 
-In both cases, you should specify the path for the _binary_ (i.e. OS X users, not the `.app`, the `.app/Contents/MacOS/<bin>`), as a string.
+In both cases, you should specify the path for the _binary_ (for OS X users, not the `.app`, the `.app/Contents/MacOS/<bin>`), as a string.
 
-The `watai` command is not defined
-----------------------------------
+
+I get `ENOENT` or `ECONNREFUSED` errors whenever I try to execute a test
+------------------------------------------------------------------------
 
 ### Symptom ###
 
-When trying to run `watai some/test/suite`, your command line interpreter complains that `watai: command not found`.
+When running the program or executing its tests, you get one of the following errors:
+
+	Error: Unable to send request: getaddrinfo ENOENT
+	Error: Unable to send request: connect ECONNREFUSED
 
 ### Reason ###
 
-You probably did not install Watai globally, and did not try to use `watai` in the same session as when you defined the alias during the installation.
+This means the Selenium server could not be reached. That server is responsible for forwarding automation instructions to managed browsers. If it is not available, WebDriverJS will exit brutally with the above error.
 
-### Solution ###
+### Solutions ###
 
-Read the [installation procedure](https://github.com/MattiSG/Watai/#global-install-easiest) again, and either install globally or run the `alias` / `doskey` command again to have the shortcut available in the current session.
+#### Is the Selenium server running? ####
+
+You can check whether the server is available by accessing `127.0.0.1:4444/wd/hub` in a browser. If no page is displayed, then the server is not started (or you configured it differently, see step 2).
+
+If you don’t have the Selenium _standalone server_, [download it](https://code.google.com/p/selenium/downloads/list) (_server-standalone_, ok?) and start it in the background:
+
+	java -jar path/to/downloaded/selenium-standalone.jar &
+
+
+#### Is the Selenium server properly accessed? ####
+
+If you're sure the server JAR has been started up, but it can't be reached, then it could be that its URL is improperly set up.
+
+The default connection URL is the default one provided by the server, i.e. `127.0.0.1:4444/wd/hub`. If you configured Selenium otherwise, or have an IPv6-only network, or whatever else, you have to override this value in the `config` file, at the `seleniumServerURL` key.

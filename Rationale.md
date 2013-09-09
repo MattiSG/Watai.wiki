@@ -18,7 +18,7 @@ Strengths
 - High quality developer documentation (user documentation to come when things are more stabilized). That means you could _actually_ fix things or add functionality and do not have to depend on the original developer.
 - 100% test coverage on most code (only file loading not covered yet). You can check this with `go coverage`.
 - Out-of-the-box async (AJAX…) support, as well as much more resilience than WebDriver, whose failures are wrapped.
-- Helpful error messages (save for the ones that come from WebDriver, they are not wrapped yet).
+- Helpful error messages.
 
 Limitations
 -----------

@@ -37,6 +37,6 @@ Where to go next?
 
 ### Development ###
 
-* [[Contribution guide]]
+* [Contribution guide](https://github.com/MattiSG/Watai/blob/master/CONTRIBUTING.md)
 * [[Application setup reference|Setup]]
 * [[Credits]]

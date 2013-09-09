@@ -3,6 +3,7 @@ CLI options
 
 The following options may be passed to the CLI `watai` tool invocation.
 
+
 Behavior modifiers
 ------------------
 
@@ -24,7 +25,8 @@ It takes a JSON hash, formatted according to the [[JSON configuration|Configurat
 
 Invocation:
 
-	$ watai --config '{"timeout": 10000}' my/suite/folder	# will execute the suite with a 10000 ms timeout
+	$ watai --config '{"timeout":10000}' my/suite/folder	# will execute the suite with a 10000 ms timeout
+
 
 Helpers
 -------
@@ -40,3 +42,21 @@ Exit code: `0`, as you explicitly requested the help only.
 Displays a single line (since v0.4) containing the `package.json` version identifier, making it easy to match against.
 
 Exit code: `0`, as you explicitly requested the version only.
+
+### `--installed` ###
+
+Does basic bootstrapping tests to check if Watai seems to be properly installed.
+
+Exit code: `0` if Watai seems to be properly installed, `1` otherwise.
+
+
+Developer
+---------
+
+These options are mostly suited for developers of Watai itself or advanced users.
+
+### `--setup json_hash` ###
+
+The `--setup` option allows for call-time setup override. It takes a JSON hash, formatted according to the [[JSON configuration|Configuration]] specification.
+
+Learn more about [[setup|Setup]].

@@ -22,7 +22,7 @@ Strengths
 Limitations
 -----------
 
-Watai, like any **integration-level** testing framework, can not be considered a properly testing strategy on its own.
+Watai, like any **integration-level** testing framework, can not be considered a proper testing strategy alone.
 
 You should have unit tests for your application, usually written in the language of the corresponding part (i.e. Javascript tests for client-side code, another set in the language of the server…). If your application is complex, adding functional-level tests is a good thing.
 

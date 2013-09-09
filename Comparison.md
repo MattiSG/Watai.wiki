@@ -1,28 +1,11 @@
-Quick introduction to Watai
-===========================
+Watai vs. other web integration testing tools
+=============================================
 
-Subject
--------
+> This part is still under work. It does not yet compare to more recent frameworks such as [Intern](http://theintern.io) or environment-specific ones such as [Capybara](http://jnicklas.github.io/capybara/).
 
-Let’s present a test for the [DuckDuckGo](https://duckduckgo.com) search engine. If you don’t know it, it is like Google, but it doesn’t [track you](http://dontbubble.us/). The point here is that they also have a nice disambiguation feature: the “Zero Click Info” box.
 
-Let’s imagine we are engineers at DuckDuckGo, and we want to test whether a Zero Click Info box comes up for an ambiguous request: **“Toto”**.
+The scenario used throughout this comparison is the DuckDuckGo example, as defined in the [[tutorial]].
 
-[[/tutorials/images/duckduckgo_search.png|align=center]]
-
-Are we looking for the band? The footballer? The African textile vendor? The result page should help the user narrow down his search.
-
-[[/tutorials/images/duckduckgo_zeroclickbox.png|align=center]]
-
-Scenario
---------
-
-Based on the above requirements, we can formalize the following testing scenario:
-
-1. Go to `duckduckgo.com`.
-2. Type “Toto” in the search field.
-3. Submit the research form.
-4. Ensure that a box with “Meanings of Toto” is presented to the user.
 
 Classical testing
 -----------------

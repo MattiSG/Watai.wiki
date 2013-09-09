@@ -67,4 +67,4 @@ All of this leads to very lowly cohesive tests and tight coupling between DOM de
 
 Hoping that you now have a basic understanding of the issues Watai tries to solve, let’s describe the architecture it offers:
 
-### Go to the [[DuckDuckGo example walkthrough|Walkthrough]]! ###
+### Go to the [[tutorial]]! ###

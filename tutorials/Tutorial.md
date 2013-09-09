@@ -1,4 +1,4 @@
-Walkthrough: the DuckDuckGo case
+Tutorial: the DuckDuckGo example
 ================================
 
 Subject

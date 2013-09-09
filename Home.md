@@ -20,7 +20,7 @@ Where to go next?
 
 ### Usage ###
 
-* [[Walkthrough]]
+* [[Tutorial]]
 * [[Troubleshooting]]
 
 ### Writing test suites ###

@@ -90,14 +90,25 @@ Values of state descriptors may be one of the following:
 
 #### Options ####
 
-State descriptions may define some options.
+State descriptions may define the `timeout` option to specify how long to wait for a match in a specific state assertion, overriding the [[config|Configuration]]-given timeout for the suite.
 
-The `timeout` key of a state description determines how long to wait at most until a content match.
+#### Example ####
 
-If the content of an element changes to a value other than the expected one (before the end of the timeout), this will fail immediately.
+```javascript
+// in `1 - CorrectionFeature.js`
+description: 'Text typed in a field is corrected asynchronously',
+scenario: [
+	TextInputWidget.type('somethign'),
+	TextInputWidget.correct(),
+	{
+		timeout: 20000,	// let's say correction could be very long
+		'TextInputWidget.textarea': 'something'
+	}
+]
+```
 
 ### Custom function ###
 
 You may also reference any custom function, either defined inline or referenced from a Data file, as a scenario step.
 
-By contrast with action steps, custom functions must not be called directly (unless they return a function you want to evaluate when the step is hit, of course).
+By contrast with action steps, custom functions must not be called directly.

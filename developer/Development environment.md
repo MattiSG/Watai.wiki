@@ -29,13 +29,6 @@ To execute all tests, including the longer ones, to ensure no regression was mad
 
 	./go test --exhaustive
 
-Coverage
---------
-
-Test coverage analysis: Mocha + [JScoverage](https://github.com/visionmedia/node-jscoverage).
-
-	./go coverage
-
 Documentation generation
 ------------------------
 

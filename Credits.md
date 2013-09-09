@@ -15,7 +15,7 @@ Libraries
 
 - Of course, [Selenium WebDriver](http://seleniumhq.org/) for automating browsers.
 - The well-documented [Q](https://github.com/kriskowal/q) library from Kris Kowal for handling promises in Node.
-- [TJ Holowaychuk](http://tjholowaychuk.com/) for [Mocha](http://visionmedia.github.com/mocha/) and [JSCoverage](http://tjholowaychuk.com/post/18175682663/mocha-test-coverage).
+- [TJ Holowaychuk](http://tjholowaychuk.com/) for [Mocha](http://visionmedia.github.com/mocha/).
 
 Opportunity
 -----------

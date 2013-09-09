@@ -71,6 +71,8 @@ addUser: function addUser(name) {
 }
 ```
 
+_A test that is not properly updated would throw `SyntaxError: Unexpected token {`._
+
 > This change, along with the following ones, will make writing new widgets much shorter.
 
 
@@ -88,6 +90,7 @@ addUser: function addUser(name) {
 }
 ```
 
+_A test that is not properly updated would throw `SyntaxError: Unexpected identifier`._
 
 > This will both save some nesting and ensure you don't inadvertently clash names.
 
@@ -172,6 +175,8 @@ scenario: [
 ]
 ```
 
+_A test that is not properly updated would throw `SyntaxError: Unexpected token {`._
+
 > This uniforms Features with Widgets and simplifies their syntax.
 
 
@@ -194,4 +199,4 @@ scenario: [
 ]
 ```
 
-> Otherwise, you will get a `TypeError: No matcher found for the given value type.` error.
+_A string that is not properly updated would throw a `TypeError: No matcher found for the given value type`._

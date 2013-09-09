@@ -60,19 +60,21 @@ You can specify where to look for browsers through some keys in the `config` fil
 In both cases, you should specify the path for the _binary_ (for OS X users, not the `.app`, the `.app/Contents/MacOS/<bin>`), as a string.
 
 
-I get `ENOENT` or `ECONNREFUSED` errors whenever I try to execute a test
-------------------------------------------------------------------------
+Watai complains that the Selenium server could not be reached
+-------------------------------------------------------------
 
 ### Symptom ###
 
-When running the program or executing its tests, you get one of the following errors:
+Watai v≥0.6 exits with “The Selenium server could not be reached”.
+
+Or, when running Watai v<0.6, you get one of the following errors:
 
 	Error: Unable to send request: getaddrinfo ENOENT
 	Error: Unable to send request: connect ECONNREFUSED
 
 ### Reason ###
 
-This means the Selenium server could not be reached. That server is responsible for forwarding automation instructions to managed browsers. If it is not available, WebDriverJS will exit brutally with the above error.
+This means the Selenium server could not be reached. That server is responsible for forwarding automation instructions to managed browsers. If it is not available, the WebDriver-connection library will exit with the above error.
 
 ### Solutions ###
 

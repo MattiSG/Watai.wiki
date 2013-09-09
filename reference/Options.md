@@ -14,11 +14,13 @@ It takes a JSON hash, formatted according to the [[JSON configuration|Configurat
 
 #### Example: ####
 
-	// my/suite/folder/config.json
-	{
-		"baseURL": "http://127.0.0.1/",
-		"timeout": 500
-	}
+```javascript
+// my/suite/folder/config.json
+{
+	"baseURL": "http://127.0.0.1/",
+	"timeout": 500
+}
+```
 
 Invocation:
 

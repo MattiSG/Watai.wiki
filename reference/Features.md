@@ -36,19 +36,21 @@ These functions have to be called, just like you would any JavaScript code.
 
 #### Example ####
 
-	// in `MyWidget.js`
+```javascript
+// in `MyWidget.js`
 
-	myField: '#field',
-	write: function write(text) {
-		return this.field = text;
-	}
+myField: '#field',
+write: function write(text) {
+	return this.field = text;
+}
 
-	// in `1 - MyFeature.js`
+// in `1 - MyFeature.js`
 
-	description: 'Writes something to a field',
-	scenario: [
-		MyWidget.write('something')
-	]
+description: 'Writes something to a field',
+scenario: [
+	MyWidget.write('something')
+]
+```
 
 #### Advanced note ####
 
@@ -67,10 +69,11 @@ State descriptors have **element selectors** as keys. That is, a String that sel
 
 ##### Example #####
 
-	// in MyWidget.js
-
-	myField: '#field',
-	…
+```javascript
+// in MyWidget.js
+myField: '#field',
+// …
+```
 
 The corresponding state descriptor key is `'MyWidget.myField'`.
 

@@ -83,11 +83,11 @@ You can define as many **steps** in a scenario as you want, a step being, like h
 
 So, with scenario steps, we know how to define sequences of actions that our widgets are to execute in a given order and with particular parameters. But we still don’t know how to actually assert something, and we’re going to need it if we want to check behavior!
 
-Assertions in Watai are implicit. That is, you won’t have to `assert` anything (unless you want to): you’ll simply define an expected _state_, and the actual state of the current web page will be checked against it. If you know Test::Right, this is where we add a new abstraction layer.
+Assertions in Watai are implicit. That is, you won’t have to `assert` anything (unless you want to): you’ll simply define an expected _state_, and the actual state of the current web page will be checked against it.
 
 A **state definition** is simply a hash where keys reference some Widgets’ elements, and the corresponding values are expected content of the given element.
 
-The only tricky thing is that you cannot have an _actual_ reference as a key, only a string; so, remember to quote the keys when defining states.
+The only tricky thing is that you cannot have an _actual_ reference as a key, only a string. So, **remember to quote the keys when defining states**.
 
 ### Naming ###
 

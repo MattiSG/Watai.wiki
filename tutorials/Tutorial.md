@@ -44,6 +44,13 @@ Configuration
 
 The [`config.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/config.js) file exports a hash with two mandatory key-value pairs:
 
+```javascript
+module.exports = {
+	baseURL: 'https://duckduckgo.com/?kad=en_GB',
+	browser: 'firefox'
+}
+```
+
 * `baseURL`, that describes the URL at which the test should start.
 * `browser`, that defines which browser should be used to run the test.
 
@@ -62,9 +69,13 @@ DOM mapping is mandatory for your tests to have knowledge of the structure of th
 
 That’s exactly what a **widget** provides: a mapping from DOM elements, identified through selectors, to testing-environment attributes.
 
-Open the [`ZeroClickWidget.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickWidget.js) file: it is a simple hash entry. And here is our header definition, as an **element**. It maps a _meaningful, testable name_ to a CSS selector describing how this element is retrievable in the DOM.
+Open the [`ZeroClickWidget.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickWidget.js) file: it is a simple hash entry.
 
-We will now be able to retrieve the content of the Zero Click Info box header.
+```javascript
+header: '#zero_click_heading'	// this is an element
+```
+
+And here is our header definition, as an **element**. It maps a _meaningful, testable name_ to a CSS selector describing how this element is retrievable in the DOM. We will now be able to retrieve the content of the Zero Click Info box header.
 
 > Watai also offers other ways to select elements, such as XPath, for situations where a dynamic DOM is too complex for CSS selectors.
 
@@ -75,8 +86,19 @@ Interface components in modern webapps are not only sets of elements. They can a
 
 This is why a **widget** is a bit more than a simple DOM map: it also abstracts action sequences and makes them callable directly through a meaningful name.
 
-Open the [`SearchBarWidget.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/SearchBarWidget.js) file: there are once again **elements**, but there’s also an **action** defined: the `searchFor` key is a JavaScript function that takes a parameter and sequences two basic steps: typing the passed string in a field, and clicking a submit button.
+Open the [`SearchBarWidget.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/SearchBarWidget.js) file: there are once again **elements**, but there’s also an **action** defined.
 
+```javascript
+field:        'input[name=q]',            // this is an element
+submitButton: '#search_button_homepage',  // this is an element too
+
+searchFor: function searchFor(term) {     // this is an action
+	return	this.setField(term)()
+				.then(this.submit());
+}
+```
+
+The `searchFor` key is a JavaScript function that takes a parameter and sequences two basic steps: typing the passed string in a field, and clicking a submit button.
 With this **action**, we will be able to search for an ambiguous term, as our scenario needs.
 
 > The `then` syntax is here because all action steps are sequenced as [promises](http://wiki.commonjs.org/wiki/Promises/A), an abstraction over asynchronous operations.
@@ -89,6 +111,15 @@ Features
 So, we have now defined all needed **elements** and **actions** for our scenario. However, we have not yet defined how these pieces fit together, nor what we are going to check.
 
 This is what a **feature** is for. Let’s look at the [`1 - ZeroClickFeature.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/1%20-%20ZeroClickFeature.js) file.
+
+```javascript
+description: 'Looking up an ambiguous term should make a Zero Click Info box appear.',
+
+scenario: [
+    SearchBarWidget.searchFor(lookupTerm),
+    { 'ZeroClickWidget.header': 'Meanings of ' + lookupTerm }
+]
+```
 
 
 ### Description ###
@@ -117,7 +148,7 @@ Assertions in Watai are implicit. That is, you won’t have to `assert` anything
 
 A **state definition** is simply a hash where keys reference some **elements**, and the corresponding values are matched against the values of the targeted DOM elements.
 
-The only tricky thing is that you cannot have an _actual_ reference as a key, only its name. So, _remember to quote the keys when defining states_.
+The only tricky thing is that you cannot have an _actual_ reference as a key, only its name. So, remember to quote keys when defining states.
 
 > In the end, all files manipulated by Watai are JavaScript (possibly wrapped by automatically-added curly braces). The syntax is thus JavaScript, and that's why hash keys containing dots must be protected by quotes.
 
@@ -136,6 +167,10 @@ Data
 ----
 
 You may have wondered where the `lookupTerm` variable came from. Open the [`ZeroClickData.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickData.js) file: here it is!
+
+```javascript
+lookupTerm = "Toto"
+```
 
 Using **data files** to store values is optional, but it is recommended as a way to decouple concerns even more.
 

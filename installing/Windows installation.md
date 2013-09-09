@@ -32,7 +32,7 @@ Once you have both Node and a Selenium server, you can consider installing Watai
 	npm install -g watai
 	doskey watai=node "%APPDATA%\npm\node_modules\watai\src" $*
 
-Mark the `\src $*` at the end!
+Note the `\src $*` at the end!
 
 #### From behind a proxy ####
 
@@ -40,7 +40,7 @@ If your proxy configuration prevents you from using `npm install` properly (i.e.
 
 	doskey watai=node path\to\unzipped\folder\src $*
 
-Mark the `\src $*` at the end!
+Note the `\src $*` at the end!
 
 ### Validation ###
 

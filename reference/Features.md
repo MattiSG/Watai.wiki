@@ -1,7 +1,7 @@
 Features reference
 ==================
 
-A Feature is a map with two keys: `description` and `scenario`.
+A Feature is a JavaScript file containing a hash whose enclosing curly braces will be automatically added and containing two keys: `description` and `scenario`.
 
 File naming
 -----------
@@ -10,13 +10,13 @@ Feature files have to start with a numerical (positive integer) index, and end w
 
 Prefix indices are needed for Watai to determine dependencies. Currently, there is no support for complex dependencies, so your test suite has to be a linear scenario. To make that scenario explicit, feature filenames have to be prefixed with their index.
 
-Indices don't have to be continuous, i.e. you may have features 1, 2, 3 and 5 without any harm.
+Indices don't have to be continuous, i.e. you may have features 1, 2, 3 and 5.
 
 ### Best practice ###
 
-Separate the names of your features from their prefixes with a dash, such as `1 - MyFirstFeature.js`, `2 - MySecondFeature.js`… prefix of the feature filename.
+Separate the names of your features from their prefixes with a dash, such as `1 - LoginFeature.js`, `2 - LogoutFeature.js`.
 
-You can quickly exclude a feature from being evaluated by renaming it to something like `(pending) 4 - MyFourthFeature.js`, without anything else.
+You can quickly exclude a feature from being evaluated by renaming it to something like `(pending) 4 - FixTheWorldFeature.js`.
 
 Description
 -----------
@@ -26,7 +26,7 @@ The description of a feature is a String. It is a human-readable description of 
 Scenario
 --------
 
-A feature scenario is an array of **steps**, stored in the `scenario` key of the feature hash. You can define as many steps in a scenario as you want.
+A feature scenario is an array of **steps**, stored in the `scenario` key. You can define as many steps in a scenario as you want.
 
 ### Action step ###
 
@@ -37,37 +37,61 @@ These functions have to be called, just like you would any JavaScript code.
 #### Example ####
 
 ```javascript
-// in `MyWidget.js`
-
-myField: '#field',
-write: function write(text) {
-	return this.field = text;
+// SearchBarWidget.js
+field:        'input[name=q]',
+submitButton: '#search_button_homepage',
+searchFor: function searchFor(term) {
+    return this.setField(term)()
+               .then(this.submit());
 }
 
-// in `1 - MyFeature.js`
-
-description: 'Writes something to a field',
+// in `1 - SearchFeature.js`
+description: 'Search for something',
 scenario: [
-	MyWidget.write('something')
+    SearchBarWidget.searchFor('something')
 ]
 ```
 
-#### Advanced note ####
+This is strictly equivalent to:
 
-> Even though it looks like you're calling the action directly, it is just syntactic sugar through a [partial application](http://en.wikipedia.org/wiki/Partial_application).
-> Indeed, when scenarios are parsed, the WebDriver context is not yet available. Widgets prepare your actions so that you may call them in scenarios, but calling them here only binds the actual action to the given arguments.
+```javascript
+// SearchBarWidget.js
+field:        'input[name=q]',
+submitButton: '#search_button_homepage'
+
+// in `1 - SearchFeature.js`
+description: 'Search for something',
+scenario: [
+    SearchBarWidget.setField('something'),
+    SearchBarWidget.submit()
+]
+```
+
+The difference is that in the first case, the widget offers an **action** and hides its implementation details, making the scenario higher level.
+
+The choice of granularity and repartition between widget actions and scenario steps is up to you, but it should follow the same rules as any object model: semantics win. In our example, a search bar component's main use is to allow searching, not to enter some text in a field, so searching is probably the action your users will want to be doing with it, and thus that's what you'll be testing.
+
+> Even though it looks like you're calling the action directly, it is just syntactic sugar through a [partial application](http://en.wikipedia.org/wiki/Partial_application). The actions are actually wrapped, and their return value is a promise-returning function of arity 0, ready to be chained with other steps.
+> The reason for this trick is that the WebDriver context is not yet available when scenarios are parsed. Widgets prepare your actions so that you may call them in scenarios, but calling them here only binds the actual action to the given arguments.
 
 ### State description step ###
 
-A **state description** is an object listing widget elements and their corresponding expected value.
+A **state description** is a JavaScript object listing widget elements and their corresponding expected value.
+
+```javascript
+scenario: [
+    {   // this hash is a state description step
+        'ZeroClickWidget.header': 'Meanings of ' + lookupTerm,
+        'ZeroClickWidget.header': true
+    }
+]
+```
 
 Any hash in a scenario will be interpreted as a state description. Each key/value pair is called a **state descriptor**.
 
 #### Keys ####
 
 State descriptors have **element selectors** as keys. That is, a String that selects an element inside an existing widget.
-
-##### Example #####
 
 ```javascript
 // in MyWidget.js
@@ -84,31 +108,82 @@ Remember that keys have to be strings and, as they contain dots, will need to be
 Values of state descriptors may be one of the following:
 
 - A String against which the textual content (or the `value` attribute for inputs) will be matched (exact match).
+```javascript
+{
+    'ZeroClickWidget.header': 'Meanings of ' + lookupTerm
+}
+```
+
 - A RegExp against which the textual content (or the `value` attribute for inputs) will be matched.
+```javascript
+{
+    'ZeroClickWidget.header': /Meanings of/,  // match the textual content with a static regexp…
+    'ZeroClickWidget.header': new RegExp(lookupTerm + '$')  // …or with a dynamic one
+}
+```
+
 - A Boolean defining mandatory presence (`true`) or mandatory absence (`false`) from the user-visible DOM.
-- A Function returning a truthy value to pass, or a falsy value to fail; it may also return a promise, in which one of the callbacks may throw to reject the promise, thus failing the match. A state descriptor function will be passed a reference to the WebDriver Element referenced by its key.
+```javascript
+{
+    'ZeroClickWidget.header': true  // prove that the element exists
+}
+```
+
+- A Function that may implement any logic and throw to reject the match. The function will be called with a reference to the element referenced by its key, as a `wd` object, on which all of [`wd`'s API](https://github.com/admc/wd#supported-methods) is made available. Node's [assert](http://nodejs.org/api/assert.html) default library is also injected, so you can use it instead of `throw`ing yourself.
+> A custom function may also return a promise, whose fulfilment state will be honored.
+```javascript
+{
+    // providing a good name (i.e. prefixed with `is`, `has`…) for the function will allow for better reports
+    'ZeroClickWidget.header': function isAlwaysValid(header) {
+        assert.ok(true, 'This is always valid');
+    },
+    'SearchBarWidget.field': function hasNoAutocompletion(searchField) {
+        return searchField.getAttribute('autocomplete')  // note that if you're using a promise, you should **always** `return` from it
+                .then(function(attribute) {  // a promise-returning matcher will be evaluated based on whether it was resolved or rejected
+                    assert.equal(attribute, 'off', 'Expected autocompletion to be off');
+                });
+    }
+}
+```
+
+_You can see all of these descriptors in their full executable context in the [DuckDuckGo advanced matchers example](https://github.com/MattiSG/Watai/tree/master/example/DuckDuckGo%20-%20advanced%20matchers)._
 
 #### Options ####
 
-State descriptions may define the `timeout` option to specify how long to wait for a match in a specific state assertion, overriding the [[config|Configuration]]-given timeout for the suite.
-
-#### Example ####
+State descriptions may define the `timeout` option to specify how long to wait at most for a match in a specific state assertion, overriding the [[config|Configuration]]-given timeout for the suite.
 
 ```javascript
 // in `1 - CorrectionFeature.js`
-description: 'Text typed in a field is corrected asynchronously',
+description: 'Text typed in a field should be corrected asynchronously',
 scenario: [
-	TextInputWidget.type('somethign'),
-	TextInputWidget.correct(),
-	{
-		timeout: 20000,	// let's say correction could be very long
-		'TextInputWidget.textarea': 'something'
-	}
+    TextInputWidget.type('somethign'),
+    TextInputWidget.correct(),
+    {
+        timeout: 20000, // correction could be very long
+        'TextInputWidget.textarea': 'something'
+    }
 ]
 ```
 
 ### Custom function ###
 
-You may also reference any custom function, either defined inline or referenced from a Data file, as a scenario step.
+You can also reference any custom function, either defined inline or referenced from a Data file, as a scenario step.
+
+Such a function can either be synchronous, or return a promise for async execution.
+
+```javascript
+// ClockFeature.js
+// ...
+    ClockWidget.lookup(clockLookupTown),
+    function hasExpectedTimeDiff() {
+        return ClockWidget.getCurrentHour()()
+                          .then(function(hour) {
+                            assert.equal(hour, previousHour - 1);
+                          });
+    }
+// ...
+```
 
 By contrast with action steps, custom functions must not be called directly.
+
+_You can see such steps in their full executable context in the [CheckMyTrip example](https://github.com/MattiSG/Watai/tree/master/example/CheckMyTrip)._

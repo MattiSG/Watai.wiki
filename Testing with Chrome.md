@@ -38,8 +38,6 @@ You will have to set the `browser` key (or the `browserName` key of the `driverC
 Limitations
 -----------
 
-### Reliability ###
-
-Since it goes through yet another indirection, testing with Chrome is a bit less reliable than it is with Firefox. I have regularly encountered lost keystrokes, for example.
+### Runaway processes
 
 Even though Watai does its best to clean up after itself, there may be cases where the `chromedriver` process is not killed properly. After a set of testing sessions, you should therefore make sure no runaway processes are left, with `killall chromedriver`, for example.

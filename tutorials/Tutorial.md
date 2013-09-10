@@ -45,6 +45,7 @@ Configuration
 The [`config.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/config.js) file exports a hash with two mandatory key-value pairs:
 
 ```javascript
+// example/DuckDuckGo/config.js
 module.exports = {
 	baseURL: 'https://duckduckgo.com/?kad=en_GB',
 	browser: 'firefox'
@@ -54,7 +55,7 @@ module.exports = {
 * `baseURL`, that describes the URL at which the test should start.
 * `browser`, that defines which browser should be used to run the test.
 
-> It also contains an optional `driverCapabilities` hash, which can be used to specify advanced constraints.
+> It also contains an optional `driverCapabilities` hash, which can be used to specify [[advanced constraints|Configuration]].
 > For example, if your Firefox browser is stored in an unusual location, specify its path now in the `firefox_binary` key of the `driverCapabilities` hash.
 
 
@@ -72,12 +73,13 @@ That’s exactly what a **widget** provides: a mapping from DOM elements, identi
 Open the [`ZeroClickWidget.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickWidget.js) file: it is a simple hash entry.
 
 ```javascript
+// example/DuckDuckGo/ZeroClickWidget.js
 header: '#zero_click_heading'	// this is an element
 ```
 
 And here is our header definition, as an **element**. It maps a _meaningful, testable name_ to a CSS selector describing how this element is retrievable in the DOM. We will now be able to retrieve the content of the Zero Click Info box header.
 
-> Watai also offers other ways to select elements, such as XPath, for situations where a dynamic DOM is too complex for CSS selectors.
+> Watai also offers [[other ways|Widget]] to select elements, such as XPath, for situations where a dynamic DOM is too complex for CSS selectors.
 
 
 ### Actions ###
@@ -89,6 +91,7 @@ This is why a **widget** is a bit more than a simple DOM map: it also abstracts 
 Open the [`SearchBarWidget.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/SearchBarWidget.js) file: there are once again **elements**, but there’s also an **action** defined.
 
 ```javascript
+// example/DuckDuckGo/SearchBarWidget.js
 field:        'input[name=q]',            // this is an element
 submitButton: '#search_button_homepage',  // this is an element too
 
@@ -113,11 +116,14 @@ So, we have now defined all needed **elements** and **actions** for our scenario
 This is what a **feature** is for. Let’s look at the [`1 - ZeroClickFeature.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/1%20-%20ZeroClickFeature.js) file.
 
 ```javascript
+// example/DuckDuckGo/1 - ZeroClickFeature.js
 description: 'Looking up an ambiguous term should make a Zero Click Info box appear.',
 
 scenario: [
     SearchBarWidget.searchFor(lookupTerm),
-    { 'ZeroClickWidget.header': 'Meanings of ' + lookupTerm }
+    {
+        'ZeroClickWidget.header': 'Meanings of ' + lookupTerm
+    }
 ]
 ```
 
@@ -169,6 +175,7 @@ Data
 You may have wondered where the `lookupTerm` variable came from. Open the [`ZeroClickData.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickData.js) file: here it is!
 
 ```javascript
+// example/DuckDuckGo/ZeroClickData.js
 lookupTerm = "Toto"
 ```
 
@@ -193,7 +200,7 @@ To run a test suite, simply use `watai` and pass it the path to the folder that 
 
 _The following assumes you have Firefox installed. If not, [do it now](https://www.mozilla.org/firefox/). If you don’t want to, learn how to [[test with Chrome|Testing-with-Chrome]], for example._
 
-	watai path/to/downloaded/Watai-DuckDuckGo-example/
+	watai path/to/downloaded/example/DuckDuckGo
 
 ➥ If there’s any problem (did you start the Selenium server?), don’t despair and check the [[troubleshooting guide|Troubleshooting]], there should be an easy fix  :)
 

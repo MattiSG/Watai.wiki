@@ -11,6 +11,23 @@ The file format may be one of:
 - JSON (`config.json`): in such a case, it must be [**valid JSON**](http://jsonlint.com/), i.e. without comments, with double quotes only, and without any evaluation.
 - JavaScript as a [RequireJS](http://www.requirejs.org/) module (`config.js`): if you need code evaluation (or comments), write your configuration file as a JavaScript file whose `module.exports` object is set to a configuration hash. Simply assign your hash to the magic variable `module.exports`.
 
+These declarations are thus exactly equivalent, and the format is yours to chose:
+
+```javascript
+// example/DuckDuckGo/config.json
+{
+    "baseURL": "https://duckduckgo.com/?kad=en_GB",
+    "browser": "firefox"
+}
+```
+```javascript
+// example/DuckDuckGo/config.js
+module.exports = {	// comments can be added in a JS file, not JSON
+	baseURL: 'https://duckduckgo.com/?kad=en_GB',
+	browser: 'firefox'
+}
+```
+
 Location
 --------
 
@@ -71,22 +88,22 @@ A string defining which browser should be used for the test.
 
 You may set this to `firefox` (default), `chrome`, `ie`, `safari`, and so on… As long as the named browser is installed on the machine that runs the Selenium server, and that it has a [driver](http://docs.seleniumhq.org/docs/03_webdriver.jsp#selenium-webdriver-s-drivers) for Selenium to use it, it will be accessible.
 
-> This is actually a shortcut for predefined sets of `driverCapabilities` hashes, so if you need anything more specific, such as a version number, a platform, deactivating JavaScript… check out the `driverCapabilities` config key.
+> This is actually a shortcut for predefined sets of `driverCapabilities` hashes, so if you need anything more specific, such as a version number, a platform, deactivating JavaScript… check out the [`driverCapabilities` config key](#drivercapabilities) documentation below.
 
 ### Tuning ###
 
 #### `views` ####
 
-An array of strings, each of which specifies a view that should be used be used to report on tests advancement. Views are not mutually exclusive, they should be seen as “pieces” that you can mix to best fit your workflow and expected level of detail.
+An array of strings, each of which specifies a view that should be used to report on tests advancement. Views are not mutually exclusive, they should be seen as “pieces” that you can mix to best fit your workflow and expected level of detail.
 
 Currently, the following views are available:
 
 - `CLI`: animated and UTF-nicey (with fallback for Windows) output. Best for development machines, when you stare at your screen hoping all your tests pass.
-- `Growl`: if you have [Growl](https://npmjs.org/package/growl) (or any [supported equivalent](https://npmjs.org/package/growl)), will notify you with tests results after they are all executed.
+- `Flow`: realtime view of all steps and evaluations.
+- `Growl`: if you have a notification system supported by the [Growl](https://npmjs.org/package/growl) package, will notify you with tests results after they are all executed.
 - `Dots`: outputs a series of characters, one per test: `.` for a pass, `F` for a failure and detailed reports on `stderr` if a failure arises. Useful for CI.
 - `Instafail`: logs failures as they arrive. Useful in combination with the `Dots` view for long tests on CI environments.
 - `PageDump`: dumps the whole page source at the end of the test in case the first feature fails. Useful if you often have server failures.
-- _`Flow`: experimental “realtime” view of all steps and evaluations results._
 
 The default is `[ 'CLI', 'Growl' ]`, which means both the interactive console view and Growl notifications are used.
 
@@ -124,9 +141,7 @@ The URL at which your Selenium server can be found, as a String or as an [URL ob
 
 You don't need to set this if you use the default setup the installation procedure described.
 
-##### Authentication #####
-
-Authentication is handled through the [`auth` key](http://nodejs.org/docs/latest/api/url.html#url_url), or through the `http://<username:password>@<server>/…` syntax.
+Authentication for connection to the Selenium server is handled straight in the `seleniumServerURL` key, through the `http://<username:password>@<server>/…` syntax, or through an `auth` key if you're using Node's [URL object syntax](http://nodejs.org/docs/latest/api/url.html#url_url).
 
 #### Metadata ####
 

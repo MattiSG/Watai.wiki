@@ -12,7 +12,8 @@ The Firefox driver needs the elements on which events are attached to be clicked
 ### Solution ###
 
 Make your selector more specific, so that it explicitly targets the element that has event listeners attached, or one of its descendants.
-This might for example mean adding ` a` at the end of a CSS selector instead of targeting its parent.
+
+Usually, that means targeting the `a` or `button` element itself in your selectors instead of targeting one of its parents.
 
 
 The `watai` command is not defined
@@ -52,7 +53,7 @@ If not, install it. Remember, it has to be installed _on the machine that is run
 
 #### Is the browser in a non-default location? ####
 
-You can specify where to look for browsers through some keys in the `config` file:
+You can specify where to look for browsers through keys of the `driverCapabilities` entry of your [[`config` file|Configuration]]:
 
 * For Firefox: `firefox_binary`.
 * For Chrome: `'chrome.binary'`.

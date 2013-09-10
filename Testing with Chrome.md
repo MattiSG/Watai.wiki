@@ -16,8 +16,6 @@ Installation
 
 ### Under OS X with Homebrew ###
 
-Too easy:
-
 	brew install chromedriver
 
 ### Others ###
@@ -33,6 +31,14 @@ Choosing Chrome as the target browser
 Edit the `config` of your Watai test suite.
 
 You will have to set the `browser` key (or the `browserName` key of the `driverCapabilities` hash) to `"chrome"`. If your Chrome browser is not in its default installation location (i.e. you moved it after having installed it), you will also need to give the path to its _binary_ in the `'chrome.binary'` key of the `driverCapabilities` hash.
+
+```javascript
+// config.json
+{
+    "baseURL": "http://127.0.0.1:3000",
+    "browser": "chrome"
+}
+```
 
 
 Limitations

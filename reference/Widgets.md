@@ -78,7 +78,8 @@ All elements have a magic `set<ElementName>` associated action generated, which 
 ```javascript
 // SearchBarWidget.js
 field:        'input[name=q]'
-
+```
+```javascript
 // in `1 - SearchFeature.js`
 description: 'Search for something',
 scenario: [
@@ -99,8 +100,9 @@ Some element naming conventions trigger the generation of associated clicking ac
 
 ```javascript
 // SearchBarWidget.js
-submitButton:   '#search_button_homepage',
-
+submitButton:   '#search_button_homepage'
+```
+```javascript
 // in `1 - SearchFeature.js`
 description: 'Search for something',
 scenario: [

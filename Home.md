@@ -27,7 +27,7 @@ Where to go next?
 
 * [[Features syntax and usage|Features]]
 * [[Widgets syntax and usage|Widgets]]
-* Data files syntax and usage — _TODO_
+* [[Data files syntax and usage|Data]]
 * [[Configuration files syntax and usage|Configuration]]
 
 ### Executing test suites ###

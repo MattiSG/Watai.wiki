@@ -156,6 +156,11 @@ searchFor: function searchFor(term) {
 
 These actions also return promises.
 
+**Look out for the double call**: the first widget action in a chain in other widget actions have to be called twice (once with their actual parameters, another without any param).
+
+> This limitation is due to the wrapping that is injected for feature scenarios.
+> It is known and will be fixed in an upcoming release. You can track progress in [issue #99](https://github.com/MattiSG/Watai/issues/99).
+
 Another important thing is that your function may get called several times in a row if it gets rejected, until the timeout is exhausted.
 
 > This is what allows Watai to be very resilient against varying load times, but it means you should (of course) avoid global mutable state.

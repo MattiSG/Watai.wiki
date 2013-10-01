@@ -161,13 +161,14 @@ Async config
 If you need to fetch some configuration elements from somewhere else, for example with filesystem interaction, you might encounter a situation where you need to specify configuration elements asynchronously.
 
 Any configuration element may also be a function, ready to compute one of the values documented above.
-Such a configuration function may either synchronously returning the value to use in its place, or asynchronously compute it. In this case, it takes a callback as first parameter, passing it the result once it's ready.
+Such a configuration function may either synchronously returning the value to use in its place, or asynchronously compute it. In this case, it takes a [Q deferred object](https://github.com/kriskowal/q/wiki/API-Reference#qdefer) (you can think of this as a promise controller) as its first parameter, passing it the result once it's ready, and you'll have to make sure you return the associated promise.
+
+For backwards compatibility, a second parameter has to be used to trigger the usage of a promise. This parameter does not have any meaning (it is always `true`), and will be removed in v0.7.
 
 **Example:**
 
-	name: function(done) {	// notice the callback parameter: you'll need to call it to signal that your config element is ready
-		require('child_process').exec('git describe --tags', function(err, stdout, stderr) {	// asynchronously obtain last git tag
-			done('My super project, at version ' + stdout);	// send the config element value, to be used as the name of the suite
-		});
+	build: function(promiseController, promiseTrigger) {
+		require('child_process').exec('git describe --tags', promiseController.makeNodeResolver());	// easily hook to Node-style callbacks
+		return promiseController.promise;
 	}
 

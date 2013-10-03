@@ -30,11 +30,12 @@ Coverage information is provided by [Istanbul](https://github.com/yahoo/istanbul
 
 ### Exhaustive mode ###
 
-Since some tests are long and very little prone to fail suddenly (notably exit codes checks), they are not executed in the default `test` command.
+Since Watai's integration tests (exit codes checks, CLI options) are long and little prone to fail suddenly, they are not executed in the default `test` command.
 
 To execute all tests, including the longer ones, to ensure no regression was made, use the `--exhaustive` option:
 
-	./go test --exhaustive
+	npm run-script test-exhaustive
+
 
 Documentation generation
 ------------------------

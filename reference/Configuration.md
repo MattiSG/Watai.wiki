@@ -167,8 +167,8 @@ For backwards compatibility, a second parameter has to be used to trigger the us
 
 **Example:**
 
-	build: function(promiseController, promiseTrigger) {
-		require('child_process').exec('git describe --tags', promiseController.makeNodeResolver());	// easily hook to Node-style callbacks
+	tags: function(promiseController, promiseTrigger) {	// will tag a run with the name of the current Git branch
+		require('child_process').exec('git rev-parse --abbrev-ref HEAD', promiseController.makeNodeResolver());	// easily hook to Node-style callbacks
 		return promiseController.promise;
 	}
 

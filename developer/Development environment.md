@@ -8,18 +8,25 @@ Build processes are automated through a bash script, `go`. All Node dev dependen
 
 The following commands will then be available.
 
+
 Test
 ----
 
 Test runner: [Mocha](http://visionmedia.github.com/mocha/).
 
-	./go test
+	npm test
 
 You can execute a subset of tests only if you're working on a specific part. For example, considering you're adding tests to controllers:
 
-	./go test [--watch] controller
+	[node_modules/.bin/]mocha test [--watch] test/unit/controller
 
-You may actually pass any Mocha options to `go`, as it simply wraps Mocha to avoid loading everything in the `test` folder.
+
+### Coverage ###
+
+Coverage information is provided by [Istanbul](https://github.com/yahoo/istanbul). You can obtain it with:
+
+	npm test --coverage
+
 
 ### Exhaustive mode ###
 
@@ -43,6 +50,7 @@ Assuming OS X and Homebrew:
 For other environments, download the [toolkit JAR](https://code.google.com/p/jsdoc-toolkit/downloads/detail?name=jsdoc_toolkit-2.4.0.zip&can=2&q=) and change the `JSDOC_DIR` path in the `go` script.
 
 	./go doc [private]	# add private to include documentation of the private API
+
 
 Distribution
 ------------

@@ -109,6 +109,8 @@ The default is `[ 'CLI', 'Growl' ]`, which means both the interactive console vi
 
 A good default for CI environments could be `[ 'Dots', 'Instafail' ]`.
 
+> If you specify only one view, Watai can wrap a string in an array for you: `views: 'CLI'` is the same as `views: ['CLI']`.
+
 #### `timeout` ####
 
 A number of milliseconds that tells Watai how long it should keep on trying whenever a page seems to fail the described scenarios before considering it is an actual failure.

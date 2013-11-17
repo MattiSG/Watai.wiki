@@ -34,7 +34,7 @@ Since Watai's integration tests (exit codes checks, CLI options) are long and li
 
 To execute all tests, including the longer ones, to ensure no regression was made, use the `--exhaustive` option:
 
-	npm run-script test-exhaustive
+	npm run test-exhaustive
 
 
 Documentation generation

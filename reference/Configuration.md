@@ -11,7 +11,7 @@ The file format may be one of:
 - JSON (`config.json`): in such a case, it must be [**valid JSON**](http://jsonlint.com/), i.e. without comments, with double quotes only, and without any evaluation.
 - JavaScript as a [RequireJS](http://www.requirejs.org/) module (`config.js`): if you need code evaluation (or comments), write your configuration file as a JavaScript file whose `module.exports` object is set to a configuration hash. Simply assign your hash to the magic variable `module.exports`.
 
-These declarations are thus exactly equivalent, and the format is yours to chose:
+These declarations are thus exactly equivalent, and the format is yours to choose:
 
 ```javascript
 // example/DuckDuckGo/config.json
@@ -66,21 +66,19 @@ In its simplest form, a string containing the URL that will be first loaded by t
 
 	baseURL: 'http://0.0.0.0:3000/'
 
-**Protip**: it may also be an [URL object](http://nodejs.org/docs/v0.8.16/api/url.html#url_url), as specified by the Node core `url` module.
-
-This means you can override some parts of the target URL through cascades, or at call-time with the [[`--config` option|Options]].
-
-**Example:**
-
-	// test/integration/config.js
-	baseURL: 'http://0.0.0.0:3000/'
-
-	// test/integration/components/config.js
-	baseURL: { path: '/catalog/index' }	// will target all suites in the `components` folder at `http://0.0.0.0:3000/catalog/index`
-
-Or, at call time:
-
-	watai test/integration --config '{ "baseURL": { "port": 3030 } }'	# execute the test suite on a different target
+> The value may also be an [URL object](http://nodejs.org/docs/v0.8.16/api/url.html#url_url), as specified by the Node core `url` module, instead of a string. This means you can override some parts of the target URL through cascades, or at call-time with the [[`--config` option|Options]].
+>
+> **Example:**
+>
+>	// test/integration/config.js
+>	baseURL: 'http://0.0.0.0:3000/'
+>
+>	// test/integration/components/config.js
+>	baseURL: { path: '/catalog/index' }	// will target all suites in the `components` folder at `http://0.0.0.0:3000/catalog/index`
+>
+> Or, at call time:
+>
+>	watai test/integration --config '{ "baseURL": { "port": 3030 } }'	# execute the test suite on a different target
 
 #### `browser` ####
 
@@ -115,7 +113,7 @@ A good default for CI environments could be `[ 'Dots', 'Instafail' ]`.
 
 A number of milliseconds that tells Watai how long it should keep on trying whenever a page seems to fail the described scenarios before considering it is an actual failure.
 
-It may be tempting to set this to a really small amount, but remember that you don't want all your tests to fail whenever your internet connectivity is a bit worse than usual…  :)
+> It may be tempting to set this to a really small amount, but remember that you don't want all your tests to fail whenever your internet connectivity is a bit worse than usual…  :)
 
 #### `quit` ####
 
@@ -123,7 +121,7 @@ Defines under which conditions the driver and browser should be quit.
 
 Can be one of:
 
-- `"always"` (default): exits the browser under any conditions (except when Watai is killed manually).
+- `"always"` (default): exits the browser under any conditions (except when Watai is killed manually [discuss this behavior [here](https://github.com/MattiSG/Watai/issues/26)]).
 - `"on success"`: will let the browser open if failures occur, giving you the opportunity to interact with the browser, possibly open an inspector, to investigate the problem further.
 - `"never"`: will always let the browser open. This is probably not a good idea unless you have some automated cleanup that `killall`s browsers after some time.
 

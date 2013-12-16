@@ -126,6 +126,8 @@ Can be one of:
 - `"on success"`: will let the browser open if failures occur, giving you the opportunity to interact with the browser, possibly open an inspector, to investigate the problem further.
 - `"never"`: will always let the browser open. This is probably not a good idea unless you have some automated cleanup that `killall`s browsers after some time.
 
+> If you're using SauceLabs, not quitting the driver at the end of a test will give you 90 seconds (or the amount you specified in [`idle-timeout`](https://saucelabs.com/docs/additional-config#idle-timeout)) to take control of the browser. If you don't intend to use this feature (e.g. your tests run in continuous integration), avoid wasting minutes by setting `quit: "always"`.
+
 #### `name` ####
 
 The name of the suite defaults to the containing folder's name. If you want to set it explicitly, simply specify it as a string in this configuration key.

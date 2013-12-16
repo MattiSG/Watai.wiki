@@ -102,6 +102,7 @@ Currently, the following views are available:
 - `Dots`: outputs a series of characters, one per test: `.` for a pass, `F` for a failure and detailed reports on `stderr` if a failure arises. Useful for CI.
 - `Instafail`: logs failures as they arrive. Useful in combination with the `Dots` view for long tests on CI environments.
 - `PageDump`: dumps the whole page source at the end of the test in case the first feature fails. Useful if you often have server failures.
+- `SauceLabs`: if you run your tests on [SauceLabs](http://saucelabs.com), use this view to send their status (pass/fail) to SauceLabs.
 
 The default is `[ 'CLI', 'Growl' ]`, which means both the interactive console view and Growl notifications are used.
 

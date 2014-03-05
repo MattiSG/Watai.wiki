@@ -19,6 +19,8 @@ Separate the names of your features from their prefixes with a dash, such as `1 
 
 You can quickly exclude a feature from being evaluated by renaming it to something like `(pending) 4 - FixTheWorldFeature.js`.
 
+> If you just want to ignore some features for a run, see the [[`ignore` option|Configuration#wiki-ignore]].
+
 
 Description
 -----------

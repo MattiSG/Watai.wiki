@@ -157,6 +157,14 @@ That means, if you run your tests with a Selenium server that logs runs and supp
 If set to `true`, then tests will stop after the first failing feature.
 This can be useful if you have long tests where failing at one step has a high probability of preventing all later tests to bring any useful information.
 
+#### `ignore` ####
+
+You can provide an array of feature indices that will be skipped at runtime.
+
+	watai your/suite --config '{"ignore":[4,5,17]}'	# will act as if features 4, 5 and 17 did not exist
+
+> The best way to use this option is through the command-line, for local runs. If you want to deactivate features and share that modification, you should make this visible by modifying the [[features’ filenames|Features#wiki-file-naming]].
+
 
 Async config
 ------------

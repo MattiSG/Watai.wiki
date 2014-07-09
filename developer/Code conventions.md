@@ -19,6 +19,8 @@ The base is the [Google Javascript Style Guide](http://google-styleguide.googlec
 			.oneLastCall();
 ```
 
+An [`editorconfig`](http://editorconfig.org) file is provided to automatically configure your editor for this project. [Install a plugin](http://editorconfig.org/#download) if you don't already have it.
+
 Getters / Setters
 -----------------
 

@@ -11,10 +11,13 @@ The base is the [Google Javascript Style Guide](http://google-styleguide.googlec
 - `var` declarations may, and should, be factored (declaring multiple variables with a single `var` keyword).
 - Method definitions should be named: `Foo.bar = function bar() { … }` (repeated `bar` after `function`). This allows for easier debugging.
 - Modifying prototypes of builtin objects is allowed, and even encouraged through MooTools. We’re not in the browser.
-- Method chaining is encouraged, but calls should be split across lines and vertically aligned:
+- Method chaining is encouraged, but calls should be split across lines and vertically aligned, like below:
+
+```javascript
 	myObject.someCall()
 			.someOtherCall()
 			.oneLastCall();
+```
 
 Getters / Setters
 -----------------

@@ -1,7 +1,7 @@
 Code conventions
 ================
 
-Code style and conventions are vital to maintaining code quality over time. This document makes most of them explicit.
+Code style and conventions are vital to maintaining code quality over time. This document aims at making them explicit.
 
 Code style
 ----------

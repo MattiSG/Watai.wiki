@@ -1,7 +1,7 @@
 Extended one-liner definition
 =============================
 
-Watai is defined as a **declarative, bottom-up BDD, full-stack web testing** framework. This document tries to define those qualifications a bit more precisely.
+Watai is a tool for [Front-End Ops](http://www.smashingmagazine.com/2013/06/11/front-end-ops/). It is defined as a **declarative, bottom-up BDD, full-stack web testing** framework. This document tries to define those qualifications a bit more precisely.
 
 
 Declarative

@@ -4,15 +4,13 @@ Watai tutorial: the DuckDuckGo example
 Subject
 -------
 
-We’ll present a test for the [DuckDuckGo](https://duckduckgo.com) search engine. This engine has a nice disambiguation feature: the “Zero Click Info” box.
+We’ll present a test for the [DuckDuckGo](https://duckduckgo.com) search engine. This engine is just like Google, except that it doesn’t [track you](http://dontbubble.us/), and that it has a nice disambiguation feature: the “Zero Click Info box”.
 
-> DuckDuckGo is just like Google, except that it doesn’t [track you](http://dontbubble.us/).
-
-Let’s imagine we are engineers at DuckDuckGo, and we want to test if a Zero Click Info box is shown for an ambiguous request: **“Toto”**.
+Let’s imagine we are engineers at DuckDuckGo, and we want to test if a Zero Click Info box is shown for an acronym: **“TTIP”**.
 
 [[/tutorials/images/duckduckgo_search.png|align=center]]
 
-Are we looking for the band? The footballer? The African textile vendor? The result page should help our user narrow down his search!
+Why are people around the world using this acronym? Are they talking about a chemical compound? Or about a US-EU free trade agreement negotiated in secret that [endangers environmental norms](http://ttip2014.eu/qa.html), [online freedoms](https://www.laquadrature.net/en/trans-atlantic-trade-talks-bound-to-harm-freedoms-online) and [health regulation](https://www.techdirt.com/articles/20140702/02592127754/phrma-wants-us-to-use-taftattip-to-stop-eu-releasing-basic-drug-safety-information.shtml)? The result page should help our users get a quick answer!
 
 [[/tutorials/images/duckduckgo_zeroclickbox.png|align=center]]
 
@@ -23,9 +21,9 @@ Scenario
 Based on the above requirements, we can formalize the following testing scenario:
 
 1. Go to `duckduckgo.com` (English version).
-2. Type _“Toto”_ in the search field.
+2. Type _“TTIP”_ in the search field.
 3. Submit the search.
-4. Ensure that a box with the _“Meanings of Toto”_ header is presented to the user.
+4. Ensure that the text _“Transatlantic Trade”_ is presented somewhere in the “meanings” header ribbon.
 
 
 Testing suite files
@@ -36,7 +34,7 @@ The test suite automating the above scenario is already available. [Download it]
 [[/tutorials/images/duckduckgo_folderlisting.png|alt=Folder listing]]
 
 We see a `config` file, two `Widget` files, a `Feature` and a `Data` file.
-These are all the parts of a Watai test, and we will now examine each in more details.
+These are all the parts of a Watai test. Let’s examine them in more details.
 
 
 Configuration
@@ -47,7 +45,7 @@ The [`config.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckG
 ```javascript
 // example/DuckDuckGo/config.js
 module.exports = {
-	baseURL: 'https://duckduckgo.com/?kad=en_GB',
+	baseURL: 'https://duckduckgo.com',
 	browser: 'firefox'
 }
 ```
@@ -74,12 +72,12 @@ Open the [`ZeroClickWidget.js`](https://github.com/MattiSG/Watai/blob/master/exa
 
 ```javascript
 // example/DuckDuckGo/ZeroClickWidget.js
-header: '#zero_click_heading'	// this is an element
+meanings: '#zci-meanings'	// this is an element definition
 ```
 
-And here is our header definition, as an **element**. It maps a _meaningful, testable name_ to a CSS selector describing how this element is retrievable in the DOM. We will now be able to retrieve the content of the Zero Click Info box header.
+And here is our header definition, as an **element**. It maps a _meaningful, testable name_ to a CSS selector describing how this element is retrievable in the DOM. We will now be able to retrieve the content of the Meanings section of the Zero Click Info box.
 
-> Watai also offers [[other ways|Widget]] to select elements, such as XPath, for situations where a dynamic DOM is too complex for CSS selectors.
+> Watai also offers [[other ways|Widget#alternative-location-methods]] to select elements, such as XPath, for situations where a dynamic DOM is too complex for CSS selectors.
 
 
 ### Actions ###
@@ -108,10 +106,39 @@ With this **action**, we will be able to search for an ambiguous term, as our sc
 > Don't worry, you don't need to understand this in details at this point. You may come back to this later if you need to write complex actions.
 
 
+Data
+----
+
+We then need to define what we want to search for, and what we expect to be presented with!
+
+Open the [`ZeroClickData.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickData.js) file: this is where we define such data.
+
+```javascript
+// example/DuckDuckGo/ZeroClickData.js
+query = 'TTIP'
+expandedAcronym = /Transatlantic Trade/
+```
+
+You can notice that we're inputting a specific string, but we only expect results to match a given RegExp rather than defining exactly what they will be. This improves the resilience of our tests.
+
+Using **data files** to store values is optional, but it is recommended as a way to decouple concerns even more.
+
+In our example, if we wanted to test another ambiguous term, there’s no hesitation where to define it: simply open the data file, replace `TTIP` with the new term, and restart the test.
+
+
+### Naming ###
+
+A data file is pure JavaScript code, and has to end in `Data.js`.
+
+All the variables defined inside will be made available to all **widgets** and **features** in the same suite.
+
+> You may have as many data files as you like, so don't hesitate to have many small and well-named files.
+
+
 Features
 --------
 
-So, we have now defined all needed **elements** and **actions** for our scenario. However, we have not yet defined how these pieces fit together, nor what we are going to check.
+So, we have now defined all needed **elements**, **actions** and **data** for our scenario. However, we have not yet defined how these pieces fit together, nor what we are going to check.
 
 This is what a **feature** is for. Let’s look at the [`1 - ZeroClickFeature.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/1%20-%20ZeroClickFeature.js) file.
 
@@ -120,9 +147,9 @@ This is what a **feature** is for. Let’s look at the [`1 - ZeroClickFeature.js
 description: 'Looking up an ambiguous term should make a Zero Click Info box appear.',
 
 scenario: [
-    SearchBarWidget.searchFor(lookupTerm),
+    SearchBarWidget.searchFor(query),
     {
-        'ZeroClickWidget.header': 'Meanings of ' + lookupTerm
+        'ZeroClickWidget.meanings': expandedAcronym
     }
 ]
 ```
@@ -141,7 +168,7 @@ To present what expected behavior you are testing exactly, you will have to asso
 
 The second expected key in a **feature** is `scenario`. Its value must be an array.
 
-In our example, the first line is simply a call to the **action** we defined in the `SearchBarWidget`: we are going to `searchFor` a term, `lookupTerm` (we’ll explain a bit later where it comes from, consider it defined).
+In our example, the first line is simply a call to the **action** we defined in the `SearchBarWidget`: we are going to `searchFor` the term we defined in the **data**: `query`.
 
 You can define as many **steps** in a **scenario** as you want. A **step** can be, like here, an **action**, a custom function, or a **state definition**. All these steps will be executed in order, always waiting for the previous ones.
 
@@ -154,7 +181,7 @@ Assertions in Watai are implicit. That is, you won’t have to `assert` anything
 
 A **state definition** is simply a hash where keys reference some **elements**, and the corresponding values are matched against the values of the targeted DOM elements.
 
-The only tricky thing is that you cannot have an _actual_ reference as a key, only its name. So, remember to quote keys when defining states.
+The only tricky thing is that you cannot have an _actual_ reference as a hash key, only its name. So, remember to quote keys when defining states.
 
 > In the end, all files manipulated by Watai are JavaScript (possibly wrapped by automatically-added curly braces). The syntax is thus JavaScript, and that's why hash keys containing dots must be protected by quotes.
 
@@ -167,30 +194,6 @@ You may also have noticed the `1 - ` prefix of the **feature** filename. Such in
 
 > Indices don't have to be continuous, i.e. you may have features 1, 2, 3 and 5 without any harm.
 > This also means you can quickly exclude a feature from being evaluated by renaming it to something like `x4 - MyFourthFeature.js`.
-
-
-Data
-----
-
-You may have wondered where the `lookupTerm` variable came from. Open the [`ZeroClickData.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickData.js) file: here it is!
-
-```javascript
-// example/DuckDuckGo/ZeroClickData.js
-lookupTerm = "Toto"
-```
-
-Using **data files** to store values is optional, but it is recommended as a way to decouple concerns even more.
-
-In our example, if we wanted to test another ambiguous term, there’s no hesitation where to define it: simply open the data file, replace `Toto` with the new term, and restart the test.
-
-
-### Naming ###
-
-A data file is pure JavaScript code, and has to end in `Data.js`.
-
-All the variables defined inside will be made available to all **widgets** and **features** in the same suite.
-
-> You may have as many data files as you like, so don't hesitate to have many small and well-named files.
 
 
 Executing the suite
@@ -208,7 +211,7 @@ _The following assumes you have Firefox installed. If not, [do it now](https://w
 Conclusion
 ----------
 
-Ok, this was a small test suite, but it was enough to see all parts of Watai, congratulations!
+This was a small test suite, but it was enough to see all parts of Watai, congratulations!
 
 ### Where to go next? ###
 
@@ -221,4 +224,4 @@ Ok, this was a small test suite, but it was enough to see all parts of Watai, co
 
 > If something in this introduction could be improved, please do so, this is a wiki! All new users will thank you  :)
 >
-> If you think of bigger modifications, please [create an issue](https://github.com/MattiSG/Watai/issues/new) so we can discuss it.
+> If you think of introducing bigger changes, please [create an issue](https://github.com/MattiSG/Watai/issues/new) so we can discuss it.

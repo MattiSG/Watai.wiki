@@ -21,6 +21,8 @@ The base is the [Google Javascript Style Guide](http://google-styleguide.googlec
 
 An [`editorconfig`](http://editorconfig.org) file is provided to automatically configure your editor for this project. [Install a plugin](http://editorconfig.org/#download) if you don't already have it.
 
+An automated style checker is also provided through [`jscs`](https://github.com/mdevils/node-jscs). You can run it with `npm run lint`.
+
 Getters / Setters
 -----------------
 

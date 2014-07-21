@@ -102,6 +102,7 @@ Currently, the following views are available:
 - `Dots`: outputs a series of characters, one per test: `.` for a pass, `F` for a failure and detailed reports on `stderr` if a failure arises. Useful for CI.
 - `Instafail`: logs failures as they arrive. Useful in combination with the `Dots` view for long tests on CI environments.
 - `PageDump`: dumps the whole page source at the end of the test in case the first feature fails. Useful if you often have server failures.
+- `SauceLabs`: if you run your tests on [SauceLabs](http://saucelabs.com), use this view to send their status (pass/fail) to SauceLabs. You will need to `npm install saucelabs` first.
 
 The default is `[ 'CLI', 'Growl' ]`, which means both the interactive console view and Growl notifications are used.
 
@@ -124,6 +125,8 @@ Can be one of:
 - `"always"` (default): exits the browser under any conditions (except when Watai is killed manually [discuss this behavior [here](https://github.com/MattiSG/Watai/issues/26)]).
 - `"on success"`: will let the browser open if failures occur, giving you the opportunity to interact with the browser, possibly open an inspector, to investigate the problem further.
 - `"never"`: will always let the browser open. This is probably not a good idea unless you have some automated cleanup that `killall`s browsers after some time.
+
+> If you're using SauceLabs, not quitting the driver at the end of a test will give you 90 seconds (or the amount you specified in [`idle-timeout`](https://saucelabs.com/docs/additional-config#idle-timeout)) to take control of the browser. If you don't intend to use this feature (e.g. your tests run in continuous integration), avoid wasting minutes by setting `quit: "always"`.
 
 #### `name` ####
 
@@ -153,6 +156,14 @@ That means, if you run your tests with a Selenium server that logs runs and supp
 
 If set to `true`, then tests will stop after the first failing feature.
 This can be useful if you have long tests where failing at one step has a high probability of preventing all later tests to bring any useful information.
+
+#### `ignore` ####
+
+You can provide an array of feature indices that will be skipped at runtime.
+
+	watai your/suite --config '{"ignore":[4,5,17]}'	# will act as if features 4, 5 and 17 did not exist
+
+> The best way to use this option is through the command-line, for local runs. If you want to deactivate features and share that modification, you should make this visible by modifying the [[features’ filenames|Features#wiki-file-naming]].
 
 
 Async config

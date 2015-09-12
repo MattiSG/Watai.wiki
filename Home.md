@@ -22,6 +22,7 @@ Where to go next?
 ### Usage ###
 
 * [[Tutorial]]
+* [[Recipes]] for unintuitive UI manipulation
 * [[Troubleshooting]]
 
 ### Writing test suites ###

@@ -97,7 +97,7 @@ An array of strings, each of which specifies a view that should be used to repor
 Currently, the following views are available:
 
 - `CLI`: animated and UTF-nicey (with fallback for Windows) output. Best for development machines, when you stare at your screen hoping all your tests pass.
-- `Flow`: realtime view of all steps and evaluations.
+- `Verbose`: realtime view of all steps and evaluations.
 - `Growl`: if you have a notification system supported by the [Growl](https://npmjs.org/package/growl) package, will notify you with tests results after they are all executed.
 - `Dots`: outputs a series of characters, one per test: `.` for a pass, `F` for a failure and detailed reports on `stderr` if a failure arises. Useful for CI.
 - `Instafail`: logs failures as they arrive. Useful in combination with the `Dots` view for long tests on CI environments.

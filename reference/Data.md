@@ -17,7 +17,7 @@ Syntax & scope
 
 The files are parsed and executed as pure JavaScript, in the global scope.
 
-This means all variables declared outside of a function scope will be available globally, across all features and widgets of the suite.
+This means all variables declared outside of a function scope will be available globally, across all features and components of the suite.
 
 
 Ordering
@@ -25,7 +25,7 @@ Ordering
 
 **No guarantee is made on the loading order of data files.** They should all be independent from each other.
 
-However, it is certain that all data files will be evaluated before any widget or feature file is loaded.
+However, it is certain that all data files will be evaluated before any component or feature file is loaded.
 
 
 Usage
@@ -43,7 +43,7 @@ lookupTerm = "Toto"
 // example/DuckDuckGo/1 - ZeroClickFeature.js
 description: 'Looking up an ambiguous term should make a Zero Click Info box appear.',
 scenario: [
-    SearchBarWidget.searchFor(lookupTerm)   // the data piece defined in the data file is used here
+    SearchBarComponent.searchFor(lookupTerm)   // the data piece defined in the data file is used here
 ]
 ```
 
@@ -67,7 +67,7 @@ function unchecked(checkbox) {
 }
 ```
 ```javascript
-// PRISMWidget.js
+// PRISMComponent.js
 spyOnEveryoneCheckbox: 'input[type=checkbox].spy'
 ```
 ```javascript
@@ -75,9 +75,9 @@ spyOnEveryoneCheckbox: 'input[type=checkbox].spy'
 description: 'As a citizen, I should not be spied upon by governments',
 scenario: [
     {
-        PRISMWidget.spyOnEveryoneCheckbox: unchecked
+        PRISMComponent.spyOnEveryoneCheckbox: unchecked
     }
 ]
 ```
 
-> Even though data files can be powerful, remember to keep helpers and injected data simple. All mapping should be done in widgets, including user actions mapping. If your helpers encapsulate too much logic, your tests will become unreadable and fragile.
+> Even though data files can be powerful, remember to keep helpers and injected data simple. All mapping should be done in components, including user actions mapping. If your helpers encapsulate too much logic, your tests will become unreadable and fragile.

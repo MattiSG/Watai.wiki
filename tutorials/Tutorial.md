@@ -33,7 +33,7 @@ The test suite automating the above scenario is already available. [Download it]
 
 [[/tutorials/images/duckduckgo_folderlisting.png|alt=Folder listing]]
 
-We see a `config` file, two `Widget` files, a `Feature` and a `Data` file.
+We see a `config` file, two `Component` files, a `Feature` and a `Data` file.
 These are all the parts of a Watai test. Let’s examine them in more details.
 
 
@@ -57,39 +57,39 @@ module.exports = {
 > For example, if your Firefox browser is stored in an unusual location, specify its path now in the `firefox_binary` key of the `driverCapabilities` hash.
 
 
-Widgets
+Components
 -------
 
-**Widgets** are defined in files ending in `Widget.js`. They represent a graphical component of your webapp.
+**Components** are defined in files ending in `Component.js`. They represent a graphical component of your webapp.
 
 ### Elements ###
 
 DOM mapping is mandatory for your tests to have knowledge of the structure of the tested web page.
 
-That’s exactly what a **widget** provides: a mapping from DOM elements, identified through selectors, to testing-environment attributes.
+That’s exactly what a **component** provides: a mapping from DOM elements, identified through selectors, to testing-environment attributes.
 
-Open the [`ZeroClickWidget.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickWidget.js) file: it is a simple hash entry.
+Open the [`ZeroClickComponent.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickComponent.js) file: it is a simple hash entry.
 
 ```javascript
-// example/DuckDuckGo/ZeroClickWidget.js
+// example/DuckDuckGo/ZeroClickComponent.js
 meanings: '#zci-meanings'	// this is an element definition
 ```
 
 And here is our header definition, as an **element**. It maps a _meaningful, testable name_ to a CSS selector describing how this element is retrievable in the DOM. We will now be able to retrieve the content of the Meanings section of the Zero Click Info box.
 
-> Watai also offers [[other ways|Widget#alternative-location-methods]] to select elements, such as XPath, for situations where a dynamic DOM is too complex for CSS selectors.
+> Watai also offers [[other ways|Component#alternative-location-methods]] to select elements, such as XPath, for situations where a dynamic DOM is too complex for CSS selectors.
 
 
 ### Actions ###
 
 Interface components in modern webapps are not only sets of elements. They can also offer complex actions to the user, triggered by basic interaction events such as clicks or keystrokes on said elements.
 
-This is why a **widget** is a bit more than a simple DOM map: it also abstracts action sequences and makes them callable directly through a meaningful name.
+This is why a **component** is a bit more than a simple DOM map: it also abstracts action sequences and makes them callable directly through a meaningful name.
 
-Open the [`SearchBarWidget.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/SearchBarWidget.js) file: there are once again **elements**, but there’s also an **action** defined.
+Open the [`SearchBarComponent.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/SearchBarComponent.js) file: there are once again **elements**, but there’s also an **action** defined.
 
 ```javascript
-// example/DuckDuckGo/SearchBarWidget.js
+// example/DuckDuckGo/SearchBarComponent.js
 field:        'input[name=q]',            // this is an element
 submitButton: '#search_button_homepage',  // this is an element too
 
@@ -130,7 +130,7 @@ In our example, if we wanted to test another ambiguous term, there’s no hesita
 
 A data file is pure JavaScript code, and has to end in `Data.js`.
 
-All the variables defined inside will be made available to all **widgets** and **features** in the same suite.
+All the variables defined inside will be made available to all **components** and **features** in the same suite.
 
 > You may have as many data files as you like, so don't hesitate to have many small and well-named files.
 
@@ -147,9 +147,9 @@ This is what a **feature** is for. Let’s look at the [`1 - ZeroClickFeature.js
 description: 'Looking up an ambiguous term should make a Zero Click Info box appear.',
 
 scenario: [
-    SearchBarWidget.searchFor(query),
+    SearchBarComponent.searchFor(query),
     {
-        'ZeroClickWidget.meanings': expandedAcronym
+        'ZeroClickComponent.meanings': expandedAcronym
     }
 ]
 ```
@@ -157,7 +157,7 @@ scenario: [
 
 ### Description ###
 
-Just like a **widget**, a **feature** is series of hash entries, except that it has two mandatory keys.
+Just like a **component**, a **feature** is series of hash entries, except that it has two mandatory keys.
 
 To present what expected behavior you are testing exactly, you will have to associate a string to the `description` key.
 
@@ -168,14 +168,14 @@ To present what expected behavior you are testing exactly, you will have to asso
 
 The second expected key in a **feature** is `scenario`. Its value must be an array.
 
-In our example, the first line is simply a call to the **action** we defined in the `SearchBarWidget`: we are going to `searchFor` the term we defined in the **data**: `query`.
+In our example, the first line is simply a call to the **action** we defined in the `SearchBarComponent`: we are going to `searchFor` the term we defined in the **data**: `query`.
 
 You can define as many **steps** in a **scenario** as you want. A **step** can be, like here, an **action**, a custom function, or a **state definition**. All these steps will be executed in order, always waiting for the previous ones.
 
 
 ### State definitions ###
 
-So, with **scenario steps**, we know how to define what our widgets are to execute. But we still don’t know how to actually check behavior!
+So, with **scenario steps**, we know how to define what our components are to execute. But we still don’t know how to actually check behavior!
 
 Assertions in Watai are implicit. That is, you won’t have to `assert` anything (unless you want to): you’ll simply define an expected **state**, and the actual state of the current web page will be checked against it.
 
@@ -199,7 +199,7 @@ You may also have noticed the `1 - ` prefix of the **feature** filename. Such in
 Executing the suite
 -------------------
 
-To run a test suite, simply use `watai` and pass it the path to the folder that contains your config, widgets, features and data files.
+To run a test suite, simply use `watai` and pass it the path to the folder that contains your config, components, features and data files.
 
 _The following assumes you have Firefox installed. If not, [do it now](https://www.mozilla.org/firefox/). If you don’t want to, learn how to [[test with Chrome|Testing-with-Chrome]], for example._
 

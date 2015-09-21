@@ -28,7 +28,7 @@ Where to go next?
 ### Writing test suites ###
 
 * [[Features syntax and usage|Features]]
-* [[Widgets syntax and usage|Widgets]]
+* [[Components syntax and usage|Components]]
 * [[Data files syntax and usage|Data]]
 * [[Configuration files syntax and usage|Configuration]]
 

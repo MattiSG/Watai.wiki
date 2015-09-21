@@ -36,7 +36,7 @@ A feature scenario is an array of **steps**, stored in the `scenario` key. You c
 
 ### Action step ###
 
-Any Widget action (functions defined in widgets) may be referenced as a step.
+Any Component action (functions defined in components) may be referenced as a step.
 
 These functions have to be called, just like you would any JavaScript code.
 
@@ -44,7 +44,7 @@ These functions have to be called, just like you would any JavaScript code.
 #### Example ####
 
 ```javascript
-// SearchBarWidget.js
+// SearchBarComponent.js
 field:        'input[name=q]',
 submitButton: '#search_button_homepage',
 searchFor: function searchFor(term) {
@@ -56,14 +56,14 @@ searchFor: function searchFor(term) {
 // in `1 - SearchFeature.js`
 description: 'Search for something',
 scenario: [
-    SearchBarWidget.searchFor('something')
+    SearchBarComponent.searchFor('something')
 ]
 ```
 
 This is strictly equivalent to:
 
 ```javascript
-// SearchBarWidget.js
+// SearchBarComponent.js
 field:        'input[name=q]',
 submitButton: '#search_button_homepage'
 ```
@@ -71,28 +71,28 @@ submitButton: '#search_button_homepage'
 // in `1 - SearchFeature.js`
 description: 'Search for something',
 scenario: [
-    SearchBarWidget.setField('something'),
-    SearchBarWidget.submit()
+    SearchBarComponent.setField('something'),
+    SearchBarComponent.submit()
 ]
 ```
 
-The difference is that in the first case, the widget offers an **action** and hides its implementation details, making the scenario higher level.
+The difference is that in the first case, the component offers an **action** and hides its implementation details, making the scenario higher level.
 
-The choice of granularity and repartition between widget actions and scenario steps is up to you, but it should follow the same rules as any object model: semantics win. In our example, a search bar component's main use is to allow searching, not to enter some text in a field, so searching is probably the action your users will want to be doing with it, and thus that's what you'll be testing.
+The choice of granularity and repartition between component actions and scenario steps is up to you, but it should follow the same rules as any object model: semantics win. In our example, a search bar component's main use is to allow searching, not to enter some text in a field, so searching is probably the action your users will want to be doing with it, and thus that's what you'll be testing.
 
 > Even though it looks like you're calling the action directly, it is just syntactic sugar through a [partial application](http://en.wikipedia.org/wiki/Partial_application). The actions are actually wrapped, and their return value is a promise-returning function of arity 0, ready to be chained with other steps.
-> The reason for this trick is that the WebDriver context is not yet available when scenarios are parsed. Widgets prepare your actions so that you may call them in scenarios, but calling them here only binds the actual action to the given arguments.
+> The reason for this trick is that the WebDriver context is not yet available when scenarios are parsed. Components prepare your actions so that you may call them in scenarios, but calling them here only binds the actual action to the given arguments.
 
 
 ### State description step ###
 
-A **state description** is a JavaScript object listing widget elements and their corresponding expected value.
+A **state description** is a JavaScript object listing component elements and their corresponding expected value.
 
 ```javascript
 scenario: [
     {   // this hash is a state description step
-        'ZeroClickWidget.header': 'Meanings of ' + lookupTerm,
-        'ZeroClickWidget.header': true
+        'ZeroClickComponent.header': 'Meanings of ' + lookupTerm,
+        'ZeroClickComponent.header': true
     }
 ]
 ```
@@ -102,15 +102,15 @@ Any hash in a scenario will be interpreted as a state description. Each key/valu
 
 #### Keys ####
 
-State descriptors have **element selectors** as keys. That is, a String that selects an element inside an existing widget.
+State descriptors have **element selectors** as keys. That is, a String that selects an element inside an existing component.
 
 ```javascript
-// in MyWidget.js
+// in MyComponent.js
 myField: '#field',
 // …
 ```
 
-The corresponding state descriptor key is `'MyWidget.myField'`.
+The corresponding state descriptor key is `'MyComponent.myField'`.
 
 Remember that keys have to be strings and, as they contain dots, will need to be quoted for the JavaScript parser to allow them.
 
@@ -122,22 +122,22 @@ Values of state descriptors may be one of the following:
 - A String against which the textual content (or the `value` attribute for inputs) will be matched (exact match).
 ```javascript
     {
-        'ZeroClickWidget.header': 'Meanings of ' + lookupTerm
+        'ZeroClickComponent.header': 'Meanings of ' + lookupTerm
     }
 ```
 
 - A RegExp against which the textual content (or the `value` attribute for inputs) will be matched.
 ```javascript
     {
-        'ZeroClickWidget.header': /Meanings of/,  // match the textual content with a static regexp…
-        'ZeroClickWidget.header': new RegExp(lookupTerm + '$')  // …or with a dynamic one
+        'ZeroClickComponent.header': /Meanings of/,  // match the textual content with a static regexp…
+        'ZeroClickComponent.header': new RegExp(lookupTerm + '$')  // …or with a dynamic one
     }
 ```
 
 - A Boolean defining mandatory presence (`true`) or mandatory absence (`false`) from the user-visible DOM.
 ```javascript
     {
-        'ZeroClickWidget.header': true  // prove that the element exists
+        'ZeroClickComponent.header': true  // prove that the element exists
     }
 ```
 
@@ -146,10 +146,10 @@ Values of state descriptors may be one of the following:
 ```javascript
     {
         // providing a good name (i.e. prefixed with `is`, `has`…) for the function will allow for better reports
-        'ZeroClickWidget.header': function isAlwaysValid(header) {
+        'ZeroClickComponent.header': function isAlwaysValid(header) {
             assert.ok(true, 'This is always valid');
         },
-        'SearchBarWidget.field': function hasNoAutocompletion(searchField) {
+        'SearchBarComponent.field': function hasNoAutocompletion(searchField) {
             return searchField.getAttribute('autocomplete')  // note that if you're using a promise, you should **always** `return` from it
                     .then(function(attribute) {  // a promise-returning matcher will be evaluated based on whether it was resolved or rejected
                         assert.equal(attribute, 'off', 'Expected autocompletion to be off');
@@ -168,11 +168,11 @@ State descriptions may define the `timeout` option to specify how long to wait a
 // in `1 - CorrectionFeature.js`
 description: 'Text typed in a field should be corrected asynchronously',
 scenario: [
-    TextInputWidget.type('somethign'),
-    TextInputWidget.correct(),
+    TextInputComponent.type('somethign'),
+    TextInputComponent.correct(),
     {
         timeout: 20000, // correction could be very long
-        'TextInputWidget.textarea': 'something'
+        'TextInputComponent.textarea': 'something'
     }
 ]
 ```
@@ -187,9 +187,9 @@ Such a function can either be synchronous, or return a promise for async executi
 ```javascript
 // ClockFeature.js
 // ...
-    ClockWidget.lookup(clockLookupTown),
+    ClockComponent.lookup(clockLookupTown),
     function hasExpectedTimeDiff() {
-        return ClockWidget.getCurrentHour()()
+        return ClockComponent.getCurrentHour()()
                           .then(function(hour) {
                             assert.equal(hour, previousHour - 1);
                           });

@@ -180,7 +180,7 @@ scenario: [
 
 ### Custom function ###
 
-You can also reference any custom function, either defined inline or referenced from a Data file, as a scenario step.
+You can also reference any custom function, either defined inline or referenced from a Fixture file, as a scenario step.
 
 Such a function can either be synchronous, or return a promise for async execution.
 

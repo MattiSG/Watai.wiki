@@ -1,15 +1,15 @@
-Data files reference
+Fixture files reference
 ====================
 
-A Data file is a JavaScript containing arbitrary code that will be executed at the very beginning of a test suite loading, and whose defined variables will be made available globally across all suite files.
+A Fixture file is a JavaScript containing arbitrary code that will be executed at the very beginning of a test suite loading, and whose defined variables will be made available globally across all suite files.
 
 
 File naming
 -----------
 
-Data files have to end with `Data.js`.
+Fixture files have to end with `Fixture.js`.
 
-> It is good practice to split your data files over the type of provided data, and name them accordingly: `LoginData.js`, `TranslationData.js`…
+> It is good practice to split your data files over the type of provided data, and name them accordingly: `LoginFixture.js`, `TranslationFixture.js`…
 
 
 Syntax & scope
@@ -36,7 +36,7 @@ Usage
 Pieces of information such as usernames, passwords, texts against which matches will be made… should all be written in data files, and the declared variables used in features.
 
 ```javascript
-// example/DuckDuckGo/ZeroClickData.js
+// example/DuckDuckGo/ZeroClickFixture.js
 lookupTerm = "Toto"
 ```
 ```javascript
@@ -53,7 +53,7 @@ scenario: [
 Simple helper functions can also be made available, either for computing values at execution time, or to factorize simple matchers. For example:
 
 ```javascript
-// CheckBoxesData.js
+// CheckBoxesFixture.js
 function checked(checkbox) {
     return checkbox.getAttribute('checked').then(function(checked) {
         assert(checked, 'should be checked')

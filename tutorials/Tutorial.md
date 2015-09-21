@@ -33,7 +33,7 @@ The test suite automating the above scenario is already available. [Download it]
 
 [[/tutorials/images/duckduckgo_folderlisting.png|alt=Folder listing]]
 
-We see a `config` file, two `Component` files, a `Feature` and a `Data` file.
+We see a `config` file, two `Component` files, a `Feature` and a `Fixture` file.
 These are all the parts of a Watai test. Let’s examine them in more details.
 
 
@@ -58,7 +58,7 @@ module.exports = {
 
 
 Components
--------
+----------
 
 **Components** are defined in files ending in `Component.js`. They represent a graphical component of your webapp.
 
@@ -106,39 +106,39 @@ With this **action**, we will be able to search for an ambiguous term, as our sc
 > Don't worry, you don't need to understand this in details at this point. You may come back to this later if you need to write complex actions.
 
 
-Data
-----
+Fixtures
+--------
 
 We then need to define what we want to search for, and what we expect to be presented with!
 
-Open the [`ZeroClickData.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickData.js) file: this is where we define such data.
+Open the [`ZeroClickFixture.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickFixture.js) file: this is where we define such fixture.
 
 ```javascript
-// example/DuckDuckGo/ZeroClickData.js
+// example/DuckDuckGo/ZeroClickFixture.js
 query = 'TTIP'
 expandedAcronym = /Transatlantic Trade/
 ```
 
 You can notice that we're inputting a specific string, but we only expect results to match a given RegExp rather than defining exactly what they will be. This improves the resilience of our tests.
 
-Using **data files** to store values is optional, but it is recommended as a way to decouple concerns even more.
+Using **fixtures files** to store values is optional, but it is recommended as a way to decouple concerns even more.
 
-In our example, if we wanted to test another ambiguous term, there’s no hesitation where to define it: simply open the data file, replace `TTIP` with the new term, and restart the test.
+In our example, if we wanted to test another ambiguous term, there’s no hesitation where to define it: simply open the fixture file, replace `TTIP` with the new term, and restart the test.
 
 
 ### Naming ###
 
-A data file is pure JavaScript code, and has to end in `Data.js`.
+A fixture file is pure JavaScript code, and has to end in `Fixture.js`.
 
 All the variables defined inside will be made available to all **components** and **features** in the same suite.
 
-> You may have as many data files as you like, so don't hesitate to have many small and well-named files.
+> You may have as many fixtures files as you like, so don't hesitate to have many small and well-named files.
 
 
 Features
 --------
 
-So, we have now defined all needed **elements**, **actions** and **data** for our scenario. However, we have not yet defined how these pieces fit together, nor what we are going to check.
+So, we have now defined all needed **elements**, **actions** and **fixtures** for our scenario. However, we have not yet defined how these pieces fit together, nor what we are going to check.
 
 This is what a **feature** is for. Let’s look at the [`1 - ZeroClickFeature.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/1%20-%20ZeroClickFeature.js) file.
 
@@ -168,7 +168,7 @@ To present what expected behavior you are testing exactly, you will have to asso
 
 The second expected key in a **feature** is `scenario`. Its value must be an array.
 
-In our example, the first line is simply a call to the **action** we defined in the `SearchBarComponent`: we are going to `searchFor` the term we defined in the **data**: `query`.
+In our example, the first line is simply a call to the **action** we defined in the `SearchBarComponent`: we are going to `searchFor` the term we defined in the **fixture**: `query`.
 
 You can define as many **steps** in a **scenario** as you want. A **step** can be, like here, an **action**, a custom function, or a **state definition**. All these steps will be executed in order, always waiting for the previous ones.
 
@@ -199,7 +199,7 @@ You may also have noticed the `1 - ` prefix of the **feature** filename. Such in
 Executing the suite
 -------------------
 
-To run a test suite, simply use `watai` and pass it the path to the folder that contains your config, components, features and data files.
+To run a test suite, simply use `watai` and pass it the path to the folder that contains your config, components, features and fixtures files.
 
 _The following assumes you have Firefox installed. If not, [do it now](https://www.mozilla.org/firefox/). If you don’t want to, learn how to [[test with Chrome|Testing-with-Chrome]], for example._
 

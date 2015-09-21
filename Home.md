@@ -29,7 +29,7 @@ Where to go next?
 
 * [[Features syntax and usage|Features]]
 * [[Components syntax and usage|Components]]
-* [[Data files syntax and usage|Data]]
+* [[Fixture files syntax and usage|Fixture]]
 * [[Configuration files syntax and usage|Configuration]]
 
 ### Executing test suites ###

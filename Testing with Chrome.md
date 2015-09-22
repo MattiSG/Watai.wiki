@@ -30,7 +30,7 @@ Choosing Chrome as the target browser
 
 Edit the `config` of your Watai test suite.
 
-You will have to set the `browser` key (or the `browserName` key of the `driverCapabilities` hash) to `"chrome"`. If your Chrome browser is not in its default installation location (i.e. you moved it after having installed it), you will also need to give the path to its _binary_ in the `'chrome.binary'` key of the `driverCapabilities` hash.
+You will have to set the `browser` key (or the `browserName` key of the `driverCapabilities` hash) to `"chrome"`.
 
 ```javascript
 // config.json
@@ -40,6 +40,18 @@ You will have to set the `browser` key (or the `browserName` key of the `driverC
 }
 ```
 
+### Non-standard binary location
+
+If your Chrome browser is not in its default installation location (i.e. you moved it after having installed it, or you installed it with a package manager), you will also need to give the path to its _binary_ in the `chromeOptions` object of the `driverCapabilities` hash.
+
+```json
+// config.json
+{
+    "driverCapabilities": {
+        "chromeOptions": { "binary": "/path/to/Google Chrome" },
+    }
+}
+```
 
 Limitations
 -----------

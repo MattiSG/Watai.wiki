@@ -3,7 +3,7 @@ Clicking on an element generates an action with Chrome, but not with Firefox
 
 ### Symptom ###
 
-On the same test suite, in a feature containing actions that click on some elements, events are fired under Chrome but do not seem to be fired when executing the suite with Firefox.
+On the same test suite, in a scenario containing actions that click on some elements, events are fired under Chrome but do not seem to be fired when executing the suite with Firefox.
 
 ### Reason ###
 

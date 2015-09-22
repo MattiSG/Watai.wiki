@@ -17,7 +17,7 @@ Syntax & scope
 
 The files are parsed and executed as pure JavaScript, in the global scope.
 
-This means all variables declared outside of a function scope will be available globally, across all features and components of the suite.
+This means all variables declared outside of a function scope will be available globally, across all scenarios and components of the suite.
 
 
 Ordering
@@ -25,7 +25,7 @@ Ordering
 
 **No guarantee is made on the loading order of data files.** They should all be independent from each other.
 
-However, it is certain that all data files will be evaluated before any component or feature file is loaded.
+However, it is certain that all data files will be evaluated before any component or scenario file is loaded.
 
 
 Usage
@@ -33,16 +33,16 @@ Usage
 
 ### Pure data
 
-Pieces of information such as usernames, passwords, texts against which matches will be made… should all be written in data files, and the declared variables used in features.
+Pieces of information such as usernames, passwords, texts against which matches will be made… should all be written in data files, and the declared variables used in scenarios.
 
 ```javascript
 // example/DuckDuckGo/ZeroClickFixture.js
 lookupTerm = "Toto"
 ```
 ```javascript
-// example/DuckDuckGo/1 - ZeroClickFeature.js
+// example/DuckDuckGo/1 - ZeroClickScenario.js
 description: 'Looking up an ambiguous term should make a Zero Click Info box appear.',
-scenario: [
+steps: [
     SearchBarComponent.searchFor(lookupTerm)   // the data piece defined in the data file is used here
 ]
 ```
@@ -71,9 +71,9 @@ function unchecked(checkbox) {
 spyOnEveryoneCheckbox: 'input[type=checkbox].spy'
 ```
 ```javascript
-// PrivacyFeature.js
+// PrivacyScenario.js
 description: 'As a citizen, I should not be spied upon by governments',
-scenario: [
+steps: [
     {
         PRISMComponent.spyOnEveryoneCheckbox: unchecked
     }

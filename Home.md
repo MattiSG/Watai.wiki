@@ -27,7 +27,7 @@ Where to go next?
 
 ### Writing test suites ###
 
-* [[Features syntax and usage|Features]]
+* [[Scenarios syntax and usage|Scenarios]]
 * [[Components syntax and usage|Components]]
 * [[Fixture files syntax and usage|Fixture]]
 * [[Configuration files syntax and usage|Configuration]]

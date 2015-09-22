@@ -33,7 +33,7 @@ The test suite automating the above scenario is already available. [Download it]
 
 [[/tutorials/images/duckduckgo_folderlisting.png|alt=Folder listing]]
 
-We see a `config` file, two `Component` files, a `Feature` and a `Fixture` file.
+We see a `config` file, two `Component` files, a `Scenario` and a `Fixture` file.
 These are all the parts of a Watai test. Let’s examine them in more details.
 
 
@@ -130,23 +130,23 @@ In our example, if we wanted to test another ambiguous term, there’s no hesita
 
 A fixture file is pure JavaScript code, and has to end in `Fixture.js`.
 
-All the variables defined inside will be made available to all **components** and **features** in the same suite.
+All the variables defined inside will be made available to all **components** and **scenarios** in the same suite.
 
 > You may have as many fixtures files as you like, so don't hesitate to have many small and well-named files.
 
 
-Features
---------
+Scenarios
+---------
 
 So, we have now defined all needed **elements**, **actions** and **fixtures** for our scenario. However, we have not yet defined how these pieces fit together, nor what we are going to check.
 
-This is what a **feature** is for. Let’s look at the [`1 - ZeroClickFeature.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/1%20-%20ZeroClickFeature.js) file.
+This is what a **scenario** is for. Let’s look at the [`1 - ZeroClickScenario.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/1%20-%20ZeroClickScenario.js) file.
 
 ```javascript
-// example/DuckDuckGo/1 - ZeroClickFeature.js
+// example/DuckDuckGo/1 - ZeroClickScenario.js
 description: 'Looking up an ambiguous term should make a Zero Click Info box appear.',
 
-scenario: [
+steps: [
     SearchBarComponent.searchFor(query),
     {
         'ZeroClickComponent.meanings': expandedAcronym
@@ -157,7 +157,7 @@ scenario: [
 
 ### Description ###
 
-Just like a **component**, a **feature** is series of hash entries, except that it has two mandatory keys.
+Just like a **component**, a **scenario** is series of hash entries, except that it has two mandatory keys.
 
 To present what expected behavior you are testing exactly, you will have to associate a string to the `description` key.
 
@@ -166,7 +166,7 @@ To present what expected behavior you are testing exactly, you will have to asso
 
 ### Scenario ###
 
-The second expected key in a **feature** is `scenario`. Its value must be an array.
+The second expected key in a **scenario** is `steps`. Its value must be an array.
 
 In our example, the first line is simply a call to the **action** we defined in the `SearchBarComponent`: we are going to `searchFor` the term we defined in the **fixture**: `query`.
 
@@ -188,18 +188,18 @@ The only tricky thing is that you cannot have an _actual_ reference as a hash ke
 
 ### Naming ###
 
-A feature file contains one **feature**, and has to end in `Feature.js`.
+A scenario file contains one **scenario**, and has to end in `Scenario.js`.
 
-You may also have noticed the `1 - ` prefix of the **feature** filename. Such indices are needed for Watai to determine dependencies. Currently, there is no support for complex dependencies, so your test suite has to be linear. To make that explicit, **feature** filenames have to be prefixed with their index.
+You may also have noticed the `1 - ` prefix of the **scenario** filename. Such indices are needed for Watai to determine dependencies. Currently, there is no support for complex dependencies, so your test suite has to be linear. To make that explicit, **scenario** filenames have to be prefixed with their index.
 
-> Indices don't have to be continuous, i.e. you may have features 1, 2, 3 and 5 without any harm.
-> This also means you can quickly exclude a feature from being evaluated by renaming it to something like `x4 - MyFourthFeature.js`.
+> Indices don't have to be continuous, i.e. you may have scenarios 1, 2, 3 and 5 without any harm.
+> This also means you can quickly exclude a scenario from being evaluated by renaming it to something like `x4 - MyFourthScenario.js`.
 
 
 Executing the suite
 -------------------
 
-To run a test suite, simply use `watai` and pass it the path to the folder that contains your config, components, features and fixtures files.
+To run a test suite, simply use `watai` and pass it the path to the folder that contains your config, components, scenarios and fixtures files.
 
 _The following assumes you have Firefox installed. If not, [do it now](https://www.mozilla.org/firefox/). If you don’t want to, learn how to [[test with Chrome|Testing-with-Chrome]], for example._
 

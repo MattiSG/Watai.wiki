@@ -1,37 +1,37 @@
-Features reference
-==================
+Scenarios reference
+===================
 
-A Feature is a JavaScript file containing a hash whose enclosing curly braces will be automatically added and containing two keys: `description` and `scenario`.
+A Scenario is a JavaScript file containing a hash whose enclosing curly braces will be automatically added and containing two keys: `description` and `scenario`.
 
 
 File naming
 -----------
 
-Feature files have to start with a numerical (positive integer) index, and end with `Feature.js`.
+Scenario files have to start with a numerical (positive integer) index, and end with `Scenario.js`.
 
-Prefix indices are needed for Watai to determine dependencies. Currently, there is no support for complex dependencies, so your test suite has to be a linear scenario. To make that scenario explicit, feature filenames have to be prefixed with their index.
+Prefix indices are needed for Watai to determine dependencies. Currently, there is no support for complex dependencies, so your test suite has to be a linear scenario. To make that scenario explicit, scenario filenames have to be prefixed with their index.
 
-Indices don't have to be continuous, i.e. you may have features 1, 2, 3 and 5.
+Indices don't have to be continuous, i.e. you may have scenarios 1, 2, 3 and 5.
 
 ### Best practice ###
 
-Separate the names of your features from their prefixes with a dash, such as `1 - LoginFeature.js`, `2 - LogoutFeature.js`.
+Separate the names of your scenarios from their prefixes with a dash, such as `1 - LoginScenario.js`, `2 - LogoutScenario.js`.
 
-You can quickly exclude a feature from being evaluated by renaming it to something like `(pending) 4 - FixTheWorldFeature.js`.
+You can quickly exclude a scenario from being evaluated by renaming it to something like `(pending) 4 - FixTheWorldScenario.js`.
 
-> If you just want to ignore some features for a run, see the [[`ignore` option|Configuration#wiki-ignore]].
+> If you just want to ignore some scenarios for a run, see the [[`ignore` option|Configuration#wiki-ignore]].
 
 
 Description
 -----------
 
-The description of a feature is a String. It is a human-readable description of the expected behavior the scenario is testing.
+The description of a scenario is a String. It is a human-readable description of the expected behavior the scenario is testing.
 
 
-Scenario
---------
+Steps
+-----
 
-A feature scenario is an array of **steps**, stored in the `scenario` key. You can define as many steps in a scenario as you want.
+A scenario is made of an array of **steps**, stored in the `steps` key. You can define as many steps in a scenario as you want.
 
 
 ### Action step ###
@@ -53,9 +53,9 @@ searchFor: function searchFor(term) {
 }
 ```
 ```javascript
-// in `1 - SearchFeature.js`
+// in `1 - SearchScenario.js`
 description: 'Search for something',
-scenario: [
+steps: [
     SearchBarComponent.searchFor('something')
 ]
 ```
@@ -68,9 +68,9 @@ field:        'input[name=q]',
 submitButton: '#search_button_homepage'
 ```
 ```javascript
-// in `1 - SearchFeature.js`
+// in `1 - SearchScenario.js`
 description: 'Search for something',
-scenario: [
+steps: [
     SearchBarComponent.setField('something'),
     SearchBarComponent.submit()
 ]
@@ -89,7 +89,7 @@ The choice of granularity and repartition between component actions and scenario
 A **state description** is a JavaScript object listing component elements and their corresponding expected value.
 
 ```javascript
-scenario: [
+steps: [
     {   // this hash is a state description step
         'ZeroClickComponent.header': 'Meanings of ' + lookupTerm,
         'ZeroClickComponent.header': true
@@ -165,9 +165,9 @@ _You can see all of these descriptors in their full executable context in the [D
 State descriptions may define the `timeout` option to specify how long to wait at most for a match in a specific state assertion, overriding the [[config|Configuration]]-given timeout for the suite.
 
 ```javascript
-// in `1 - CorrectionFeature.js`
+// in `1 - CorrectionScenario.js`
 description: 'Text typed in a field should be corrected asynchronously',
-scenario: [
+steps: [
     TextInputComponent.type('somethign'),
     TextInputComponent.correct(),
     {
@@ -185,7 +185,7 @@ You can also reference any custom function, either defined inline or referenced 
 Such a function can either be synchronous, or return a promise for async execution.
 
 ```javascript
-// ClockFeature.js
+// ClockScenario.js
 // ...
     ClockComponent.lookup(clockLookupTown),
     function hasExpectedTimeDiff() {

@@ -101,7 +101,7 @@ Currently, the following views are available:
 - `Growl`: if you have a notification system supported by the [Growl](https://npmjs.org/package/growl) package, will notify you with tests results after they are all executed.
 - `Dots`: outputs a series of characters, one per test: `.` for a pass, `F` for a failure and detailed reports on `stderr` if a failure arises. Useful for CI.
 - `Instafail`: logs failures as they arrive. Useful in combination with the `Dots` view for long tests on CI environments.
-- `PageDump`: dumps the whole page source at the end of the test in case the first feature fails. Useful if you often have server failures.
+- `PageDump`: dumps the whole page source at the end of the test in case the first scenario fails. Useful if you often have server failures.
 - `SauceLabs`: if you run your tests on [SauceLabs](http://saucelabs.com), use this view to send their status (pass/fail) to SauceLabs. You will need to `npm install saucelabs` first.
 
 The default is `[ 'CLI', 'Growl' ]`, which means both the interactive console view and Growl notifications are used.
@@ -154,16 +154,16 @@ That means, if you run your tests with a Selenium server that logs runs and supp
 
 #### `bail` ####
 
-If set to `true`, then tests will stop after the first failing feature.
+If set to `true`, then tests will stop after the first failing scenario.
 This can be useful if you have long tests where failing at one step has a high probability of preventing all later tests to bring any useful information.
 
 #### `ignore` ####
 
-You can provide an array of feature indices that will be skipped at runtime.
+You can provide an array of scenario indices that will be skipped at runtime.
 
-	watai your/suite --config '{"ignore":[4,5,17]}'	# will act as if features 4, 5 and 17 did not exist
+	watai your/suite --config '{"ignore":[4,5,17]}'	# will act as if scenarios 4, 5 and 17 did not exist
 
-> The best way to use this option is through the command-line, for local runs. If you want to deactivate features and share that modification, you should make this visible by modifying the [[features’ filenames|Features#wiki-file-naming]].
+> The best way to use this option is through the command-line, for local runs. If you want to deactivate scenarios and share that modification, you should make this visible by modifying the [[scenarios’ filenames|Scenarios#wiki-file-naming]].
 
 
 Async config

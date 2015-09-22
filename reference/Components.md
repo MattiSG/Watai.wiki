@@ -28,7 +28,7 @@ field:        '[name=q]',
 submitButton: '#search_button_homepage'
 ```
 
-Here, two elements have been defined: `field` and `submitButton`, both through CSS selectors. When these elements are accessed in a [[feature|Features]], the selected element will be retrieved from the currently-active webpage. If they are not present, actions on them will fail (unless of course you were testing for their absence).
+Here, two elements have been defined: `field` and `submitButton`, both through CSS selectors. When these elements are accessed in a [[scenario|Scenarios]], the selected element will be retrieved from the currently-active webpage. If they are not present, actions on them will fail (unless of course you were testing for their absence).
 
 
 ### Alternative location methods
@@ -80,9 +80,9 @@ All elements have a magic `set<ElementName>` associated action generated, which 
 field:        'input[name=q]'
 ```
 ```javascript
-// in `1 - SearchFeature.js`
+// in `1 - SearchScenario.js`
 description: 'Search for something',
-scenario: [
+steps: [
     SearchBarComponent.setField('something')   // automatically generated
                                             // sends the 's-o-m-e-t-h-i-n-g' keystroke sequence
                                             // after having focused the `field` element
@@ -103,9 +103,9 @@ Some element naming conventions trigger the generation of associated clicking ac
 submitButton:   '#search_button_homepage'
 ```
 ```javascript
-// in `1 - SearchFeature.js`
+// in `1 - SearchScenario.js`
 description: 'Search for something',
-scenario: [
+steps: [
     SearchBarComponent.submit()   // automatically generated
                                // clicks the `submitButton` element
 ]
@@ -158,7 +158,7 @@ These actions also return promises.
 
 **Look out for the double call**: the first component action in a chain in other component actions have to be called twice (once with their actual parameters, another without any param).
 
-> This limitation is due to the wrapping that is injected for feature scenarios.
+> This limitation is due to the wrapping that is injected for scenarios.
 > It is known and will be fixed in an upcoming release. You can track progress in [issue #99](https://github.com/MattiSG/Watai/issues/99).
 
 Another important thing is that your function may get called several times in a row if it gets rejected, until the timeout is exhausted.

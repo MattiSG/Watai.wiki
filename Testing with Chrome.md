@@ -53,6 +53,19 @@ If your Chrome browser is not in its default installation location (i.e. you mov
 }
 ```
 
+For example, if you installed Chrome with `brew cask`:
+
+```json
+// ~/.watai/config.json
+{
+    "driverCapabilities": {
+        "chromeOptions": {
+            "binary": "/opt/homebrew-cask/Caskroom/google-chrome/latest/Google Chrome.app/Contents/MacOS/Google Chrome",
+        }
+    }
+}
+```
+
 Limitations
 -----------
 

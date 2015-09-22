@@ -14,11 +14,11 @@ Benefits
 Installation
 ------------
 
-### Under OS X with Homebrew ###
+### Under OS X with Homebrew
 
-	brew install chromedriver
+    brew install chromedriver
 
-### Others ###
+### Others
 
 1. Download the proper precompiled version for your platform from [ChromeDriver’s downloads](http://code.google.com/p/chromedriver/downloads/list).
 2. Make the downloaded file executable (`chmod a+x path/to/chromedriver`).
@@ -32,7 +32,7 @@ Edit the `config` of your Watai test suite.
 
 You will have to set the `browser` key (or the `browserName` key of the `driverCapabilities` hash) to `"chrome"`.
 
-```javascript
+```json
 // config.json
 {
     "baseURL": "http://127.0.0.1:3000",

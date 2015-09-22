@@ -4,13 +4,6 @@ Using Watai with Google Chrome
 To test with Chrome, you will need to install another utility, `chromedriver`, to bridge the Selenium server to Google Chrome.
 
 
-Benefits
---------
-
-1. _Much_ faster browser start than Firefox, and faster browsing mean faster tests.
-2. Obviously, testing on Chrome, a rather common browser  ;)
-
-
 Installation
 ------------
 
@@ -65,6 +58,14 @@ For example, if you installed Chrome with `brew cask`:
     }
 }
 ```
+
+
+Benefits
+--------
+
+1. _Much_ faster browser start than Firefox, and faster browsing mean faster tests.
+2. Obviously, testing on Chrome, a rather common browser  ;)
+
 
 Limitations
 -----------

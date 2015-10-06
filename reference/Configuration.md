@@ -174,12 +174,12 @@ If you need to fetch some configuration elements from somewhere else, for exampl
 Any configuration element may also be a function, ready to compute one of the values documented above.
 Such a configuration function may either synchronously returning the value to use in its place, or asynchronously compute it. In this case, it takes a [Q deferred object](https://github.com/kriskowal/q/wiki/API-Reference#qdefer) (you can think of this as a promise controller) as its first parameter, passing it the result once it's ready, and you'll have to make sure you return the associated promise.
 
-For backwards compatibility, a second parameter has to be used to trigger the usage of a promise. This parameter does not have any meaning (it is always `true`), and will be removed in v0.7.
-
 **Example:**
 
-	tags: function(promiseController, promiseTrigger) {	// will tag a run with the name of the current Git branch
-		require('child_process').exec('git rev-parse --abbrev-ref HEAD', promiseController.makeNodeResolver());	// easily hook to Node-style callbacks
-		return promiseController.promise;
-	}
-
+```js
+// tags a run with the name of the current Git branch
+tags: function(deferred) {
+	require('child_process').exec('git rev-parse --abbrev-ref HEAD', deferred.makeNodeResolver());	// easily hook to Node-style callbacks
+	return deferred.promise;	// make sure you return the promise!
+}
+```

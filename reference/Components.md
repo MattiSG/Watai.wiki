@@ -127,7 +127,7 @@ Such actions return a promise which will either be fulfilled, or rejected if the
 Custom actions are functions you write in the component description. They usually return a promise whose fulfillment state will be used to consider the step as passed or failed. They can also be synchronous, in which case they should throw to fail as a step.
 
 ```javascript
-// example/CheckMyTrip/ClockComponent.js
+// ClockComponent.js
 getCurrentHour: function() {
     return this.result.then(function(resultElement) {
         return resultElement.text();

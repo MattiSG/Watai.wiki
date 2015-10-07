@@ -198,5 +198,3 @@ Such a function can either be synchronous, or return a promise for async executi
 ```
 
 By contrast with action steps, custom functions must not be called directly.
-
-_You can see such steps in their full executable context in the [CheckMyTrip example](https://github.com/MattiSG/Watai/tree/master/example/CheckMyTrip)._

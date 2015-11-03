@@ -23,6 +23,7 @@ Where to go next?
 
 * [[Tutorial]]
 * [[Recipes]] for unintuitive UI manipulation
+* [[Set up parallel continuous testing]] to cover cross-browser testing on every push
 * [[Troubleshooting]]
 
 ### Writing test suites ###

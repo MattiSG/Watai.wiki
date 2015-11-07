@@ -97,11 +97,11 @@ An array of strings, each of which specifies a view that should be used to repor
 Currently, the following views are available:
 
 - `CLI`: animated and UTF-nicey (with fallback for Windows) output. Best for development machines, when you stare at your screen hoping all your tests pass.
-- `Flow`: realtime view of all steps and evaluations.
+- `Verbose`: realtime view of all steps and evaluations.
 - `Growl`: if you have a notification system supported by the [Growl](https://npmjs.org/package/growl) package, will notify you with tests results after they are all executed.
 - `Dots`: outputs a series of characters, one per test: `.` for a pass, `F` for a failure and detailed reports on `stderr` if a failure arises. Useful for CI.
 - `Instafail`: logs failures as they arrive. Useful in combination with the `Dots` view for long tests on CI environments.
-- `PageDump`: dumps the whole page source at the end of the test in case the first feature fails. Useful if you often have server failures.
+- `PageDump`: dumps the whole page source at the end of the test in case the first scenario fails. Useful if you often have server failures.
 - `SauceLabs`: if you run your tests on [SauceLabs](http://saucelabs.com), use this view to send their status (pass/fail) to SauceLabs. You will need to `npm install saucelabs` first.
 
 The default is `[ 'CLI', 'Growl' ]`, which means both the interactive console view and Growl notifications are used.
@@ -154,16 +154,16 @@ That means, if you run your tests with a Selenium server that logs runs and supp
 
 #### `bail` ####
 
-If set to `true`, then tests will stop after the first failing feature.
+If set to `true`, then tests will stop after the first failing scenario.
 This can be useful if you have long tests where failing at one step has a high probability of preventing all later tests to bring any useful information.
 
 #### `ignore` ####
 
-You can provide an array of feature indices that will be skipped at runtime.
+You can provide an array of scenario indices that will be skipped at runtime.
 
-	watai your/suite --config '{"ignore":[4,5,17]}'	# will act as if features 4, 5 and 17 did not exist
+	watai your/suite --config '{"ignore":[4,5,17]}'	# will act as if scenarios 4, 5 and 17 did not exist
 
-> The best way to use this option is through the command-line, for local runs. If you want to deactivate features and share that modification, you should make this visible by modifying the [[features’ filenames|Features#wiki-file-naming]].
+> The best way to use this option is through the command-line, for local runs. If you want to deactivate scenarios and share that modification, you should make this visible by modifying the [[scenarios’ filenames|Scenarios#wiki-file-naming]].
 
 
 Async config
@@ -174,12 +174,12 @@ If you need to fetch some configuration elements from somewhere else, for exampl
 Any configuration element may also be a function, ready to compute one of the values documented above.
 Such a configuration function may either synchronously returning the value to use in its place, or asynchronously compute it. In this case, it takes a [Q deferred object](https://github.com/kriskowal/q/wiki/API-Reference#qdefer) (you can think of this as a promise controller) as its first parameter, passing it the result once it's ready, and you'll have to make sure you return the associated promise.
 
-For backwards compatibility, a second parameter has to be used to trigger the usage of a promise. This parameter does not have any meaning (it is always `true`), and will be removed in v0.7.
-
 **Example:**
 
-	tags: function(promiseController, promiseTrigger) {	// will tag a run with the name of the current Git branch
-		require('child_process').exec('git rev-parse --abbrev-ref HEAD', promiseController.makeNodeResolver());	// easily hook to Node-style callbacks
-		return promiseController.promise;
-	}
-
+```js
+// tags a run with the name of the current Git branch
+tags: function(deferred) {
+	require('child_process').exec('git rev-parse --abbrev-ref HEAD', deferred.makeNodeResolver());	// easily hook to Node-style callbacks
+	return deferred.promise;	// make sure you return the promise!
+}
+```

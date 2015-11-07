@@ -33,7 +33,7 @@ The test suite automating the above scenario is already available. [Download it]
 
 [[/tutorials/images/duckduckgo_folderlisting.png|alt=Folder listing]]
 
-We see a `config` file, two `Widget` files, a `Feature` and a `Data` file.
+We see a `config` file, two `Component` files, a `Scenario` and a `Fixture` file.
 These are all the parts of a Watai test. Let’s examine them in more details.
 
 
@@ -57,39 +57,39 @@ module.exports = {
 > For example, if your Firefox browser is stored in an unusual location, specify its path now in the `firefox_binary` key of the `driverCapabilities` hash.
 
 
-Widgets
--------
+Components
+----------
 
-**Widgets** are defined in files ending in `Widget.js`. They represent a graphical component of your webapp.
+**Components** are defined in files ending in `Component.js`. They represent a graphical component of your webapp.
 
 ### Elements ###
 
 DOM mapping is mandatory for your tests to have knowledge of the structure of the tested web page.
 
-That’s exactly what a **widget** provides: a mapping from DOM elements, identified through selectors, to testing-environment attributes.
+That’s exactly what a **component** provides: a mapping from DOM elements, identified through selectors, to testing-environment attributes.
 
-Open the [`ZeroClickWidget.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickWidget.js) file: it is a simple hash entry.
+Open the [`ZeroClickComponent.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickComponent.js) file: it is a simple hash entry.
 
 ```javascript
-// example/DuckDuckGo/ZeroClickWidget.js
+// example/DuckDuckGo/ZeroClickComponent.js
 meanings: '#zci-meanings'	// this is an element definition
 ```
 
 And here is our header definition, as an **element**. It maps a _meaningful, testable name_ to a CSS selector describing how this element is retrievable in the DOM. We will now be able to retrieve the content of the Meanings section of the Zero Click Info box.
 
-> Watai also offers [[other ways|Widget#alternative-location-methods]] to select elements, such as XPath, for situations where a dynamic DOM is too complex for CSS selectors.
+> Watai also offers [[other ways|Component#alternative-location-methods]] to select elements, such as XPath, for situations where a dynamic DOM is too complex for CSS selectors.
 
 
 ### Actions ###
 
 Interface components in modern webapps are not only sets of elements. They can also offer complex actions to the user, triggered by basic interaction events such as clicks or keystrokes on said elements.
 
-This is why a **widget** is a bit more than a simple DOM map: it also abstracts action sequences and makes them callable directly through a meaningful name.
+This is why a **component** is a bit more than a simple DOM map: it also abstracts action sequences and makes them callable directly through a meaningful name.
 
-Open the [`SearchBarWidget.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/SearchBarWidget.js) file: there are once again **elements**, but there’s also an **action** defined.
+Open the [`SearchBarComponent.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/SearchBarComponent.js) file: there are once again **elements**, but there’s also an **action** defined.
 
 ```javascript
-// example/DuckDuckGo/SearchBarWidget.js
+// example/DuckDuckGo/SearchBarComponent.js
 field:        'input[name=q]',            // this is an element
 submitButton: '#search_button_homepage',  // this is an element too
 
@@ -106,50 +106,50 @@ With this **action**, we will be able to search for an ambiguous term, as our sc
 > Don't worry, you don't need to understand this in details at this point. You may come back to this later if you need to write complex actions.
 
 
-Data
-----
+Fixtures
+--------
 
 We then need to define what we want to search for, and what we expect to be presented with!
 
-Open the [`ZeroClickData.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickData.js) file: this is where we define such data.
+Open the [`ZeroClickFixture.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/ZeroClickFixture.js) file: this is where we define such fixture.
 
 ```javascript
-// example/DuckDuckGo/ZeroClickData.js
+// example/DuckDuckGo/ZeroClickFixture.js
 query = 'TTIP'
 expandedAcronym = /Transatlantic Trade/
 ```
 
 You can notice that we're inputting a specific string, but we only expect results to match a given RegExp rather than defining exactly what they will be. This improves the resilience of our tests.
 
-Using **data files** to store values is optional, but it is recommended as a way to decouple concerns even more.
+Using **fixtures files** to store values is optional, but it is recommended as a way to decouple concerns even more.
 
-In our example, if we wanted to test another ambiguous term, there’s no hesitation where to define it: simply open the data file, replace `TTIP` with the new term, and restart the test.
+In our example, if we wanted to test another ambiguous term, there’s no hesitation where to define it: simply open the fixture file, replace `TTIP` with the new term, and restart the test.
 
 
 ### Naming ###
 
-A data file is pure JavaScript code, and has to end in `Data.js`.
+A fixture file is pure JavaScript code, and has to end in `Fixture.js`.
 
-All the variables defined inside will be made available to all **widgets** and **features** in the same suite.
+All the variables defined inside will be made available to all **components** and **scenarios** in the same suite.
 
-> You may have as many data files as you like, so don't hesitate to have many small and well-named files.
+> You may have as many fixtures files as you like, so don't hesitate to have many small and well-named files.
 
 
-Features
---------
+Scenarios
+---------
 
-So, we have now defined all needed **elements**, **actions** and **data** for our scenario. However, we have not yet defined how these pieces fit together, nor what we are going to check.
+So, we have now defined all needed **elements**, **actions** and **fixtures** for our scenario. However, we have not yet defined how these pieces fit together, nor what we are going to check.
 
-This is what a **feature** is for. Let’s look at the [`1 - ZeroClickFeature.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/1%20-%20ZeroClickFeature.js) file.
+This is what a **scenario** is for. Let’s look at the [`1 - ZeroClickScenario.js`](https://github.com/MattiSG/Watai/blob/master/example/DuckDuckGo/1%20-%20ZeroClickScenario.js) file.
 
 ```javascript
-// example/DuckDuckGo/1 - ZeroClickFeature.js
+// example/DuckDuckGo/1 - ZeroClickScenario.js
 description: 'Looking up an ambiguous term should make a Zero Click Info box appear.',
 
-scenario: [
-    SearchBarWidget.searchFor(query),
+steps: [
+    SearchBarComponent.searchFor(query),
     {
-        'ZeroClickWidget.meanings': expandedAcronym
+        'ZeroClickComponent.meanings': expandedAcronym
     }
 ]
 ```
@@ -157,7 +157,7 @@ scenario: [
 
 ### Description ###
 
-Just like a **widget**, a **feature** is series of hash entries, except that it has two mandatory keys.
+Just like a **component**, a **scenario** is series of hash entries, except that it has two mandatory keys.
 
 To present what expected behavior you are testing exactly, you will have to associate a string to the `description` key.
 
@@ -166,16 +166,16 @@ To present what expected behavior you are testing exactly, you will have to asso
 
 ### Scenario ###
 
-The second expected key in a **feature** is `scenario`. Its value must be an array.
+The second expected key in a **scenario** is `steps`. Its value must be an array.
 
-In our example, the first line is simply a call to the **action** we defined in the `SearchBarWidget`: we are going to `searchFor` the term we defined in the **data**: `query`.
+In our example, the first line is simply a call to the **action** we defined in the `SearchBarComponent`: we are going to `searchFor` the term we defined in the **fixture**: `query`.
 
 You can define as many **steps** in a **scenario** as you want. A **step** can be, like here, an **action**, a custom function, or a **state definition**. All these steps will be executed in order, always waiting for the previous ones.
 
 
 ### State definitions ###
 
-So, with **scenario steps**, we know how to define what our widgets are to execute. But we still don’t know how to actually check behavior!
+So, with **scenario steps**, we know how to define what our components are to execute. But we still don’t know how to actually check behavior!
 
 Assertions in Watai are implicit. That is, you won’t have to `assert` anything (unless you want to): you’ll simply define an expected **state**, and the actual state of the current web page will be checked against it.
 
@@ -188,18 +188,18 @@ The only tricky thing is that you cannot have an _actual_ reference as a hash ke
 
 ### Naming ###
 
-A feature file contains one **feature**, and has to end in `Feature.js`.
+A scenario file contains one **scenario**, and has to end in `Scenario.js`.
 
-You may also have noticed the `1 - ` prefix of the **feature** filename. Such indices are needed for Watai to determine dependencies. Currently, there is no support for complex dependencies, so your test suite has to be linear. To make that explicit, **feature** filenames have to be prefixed with their index.
+You may also have noticed the `1 - ` prefix of the **scenario** filename. Such indices are needed for Watai to determine dependencies. Currently, there is no support for complex dependencies, so your test suite has to be linear. To make that explicit, **scenario** filenames have to be prefixed with their index.
 
-> Indices don't have to be continuous, i.e. you may have features 1, 2, 3 and 5 without any harm.
-> This also means you can quickly exclude a feature from being evaluated by renaming it to something like `x4 - MyFourthFeature.js`.
+> Indices don't have to be continuous, i.e. you may have scenarios 1, 2, 3 and 5 without any harm.
+> This also means you can quickly exclude a scenario from being evaluated by renaming it to something like `x4 - MyFourthScenario.js`.
 
 
 Executing the suite
 -------------------
 
-To run a test suite, simply use `watai` and pass it the path to the folder that contains your config, widgets, features and data files.
+To run a test suite, simply use `watai` and pass it the path to the folder that contains your config, components, scenarios and fixtures files.
 
 _The following assumes you have Firefox installed. If not, [do it now](https://www.mozilla.org/firefox/). If you don’t want to, learn how to [[test with Chrome|Testing-with-Chrome]], for example._
 

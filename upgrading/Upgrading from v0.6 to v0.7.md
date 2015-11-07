@@ -3,6 +3,9 @@ How to upgrade your tests from Watai 0.6 to 0.7
 
 The main difference between 0.6 and 0.7 is a rename of all concepts, to align with the current common vocabulary on the web.
 
+**A [script](https://gist.github.com/MattiSG/0874220df30c98ee149f) is available to automate all files renames!**
+You will still need a bit of manual work to fully upgrade. Read details below.
+
 
 Widgets
 -------

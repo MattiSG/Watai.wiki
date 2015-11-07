@@ -28,9 +28,9 @@ Where to go next?
 
 ### Writing test suites ###
 
-* [[Features syntax and usage|Features]]
-* [[Widgets syntax and usage|Widgets]]
-* [[Data files syntax and usage|Data]]
+* [[Scenarios syntax and usage|Scenarios]]
+* [[Components syntax and usage|Components]]
+* [[Fixture files syntax and usage|Fixture]]
 * [[Configuration files syntax and usage|Configuration]]
 
 ### Executing test suites ###

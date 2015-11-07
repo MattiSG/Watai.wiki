@@ -30,7 +30,7 @@ Where to go next?
 
 * [[Scenarios syntax and usage|Scenarios]]
 * [[Components syntax and usage|Components]]
-* [[Fixture files syntax and usage|Fixture]]
+* [[Fixture files syntax and usage|Fixtures]]
 * [[Configuration files syntax and usage|Configuration]]
 
 ### Executing test suites ###

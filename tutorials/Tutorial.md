@@ -77,7 +77,7 @@ meanings: '#zci-meanings'	// this is an element definition
 
 And here is our header definition, as an **element**. It maps a _meaningful, testable name_ to a CSS selector describing how this element is retrievable in the DOM. We will now be able to retrieve the content of the Meanings section of the Zero Click Info box.
 
-> Watai also offers [[other ways|Component#alternative-location-methods]] to select elements, such as XPath, for situations where a dynamic DOM is too complex for CSS selectors.
+> Watai also offers [[other ways|Components#alternative-location-methods]] to select elements, such as XPath, for situations where a dynamic DOM is too complex for CSS selectors.
 
 
 ### Actions ###

@@ -51,6 +51,10 @@ That is, assuming the browser you are asking for is actually installed on the se
 
 If not, install it. Remember, it has to be installed _on the machine that is running the `selenium-standalone` JAR.
 
+#### Has your browser been installed with `brew cask`?
+
+[Reference the binaries in `~/.watai/config.json`](https://github.com/MattiSG/DotFiles/blob/master/dots/watai/config.json).
+
 #### Is the browser in a non-default location? ####
 
 You can specify where to look for browsers through keys of the `driverCapabilities` entry of your [[`config` file|Configuration]]:

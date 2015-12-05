@@ -42,5 +42,6 @@ Where to go next?
 ### Development ###
 
 * [Contribution guide](https://github.com/MattiSG/Watai/blob/master/CONTRIBUTING.md)
+* [[Used libraries|Libraries]] and reasons for choosing them.
 * [[Application setup reference|Setup]]
 * [[Credits]]

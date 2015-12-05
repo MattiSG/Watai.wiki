@@ -14,11 +14,11 @@ Where to go next?
 
 ### Intro ###
 
-* [[Why should I use Watai?|Rationale]]
 * [[Beyond buzzwords, what is Watai?|Definition]]
 * [[Installation manual|Installing]]
 * A bit of [[testing theory|Theory]]
 * A presentation of Watai, its concepts and rationale: [30-minutes video](http://www.youtube.com/watch?v=ioh8eFd_nEo) and [slide deck](https://speakerdeck.com/mattisg/state-of-web-integration-testing).
+* [[Watai compared to other tools|Comparison]]
 
 ### Usage ###
 

@@ -16,7 +16,7 @@ Where to go next?
 
 * [[Why should I use Watai?|Rationale]]
 * [[Beyond buzzwords, what is Watai?|Definition]]
-* [Installation](https://github.com/MattiSG/Watai#installing) (or [[for Windows|Windows installation]])
+* [[Installation manual|Installing]]
 * A bit of [[testing theory|Theory]]
 * A presentation of Watai, its concepts and rationale: [30-minutes video](http://www.youtube.com/watch?v=ioh8eFd_nEo) and [slide deck](https://speakerdeck.com/mattisg/state-of-web-integration-testing).
 

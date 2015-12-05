@@ -60,7 +60,7 @@ If not, install it. Remember, it has to be installed _on the machine that is run
 You can specify where to look for browsers through keys of the `driverCapabilities` entry of your [[`config` file|Configuration]]:
 
 * For Firefox: `firefox_binary`.
-* For Chrome: `'chrome.binary'`.
+* For Chrome: `chromeOptions: { binary: }`.
 
 In both cases, you should specify the path for the _binary_ (for OS X users, not the `.app`, the `.app/Contents/MacOS/<bin>`), as a string.
 

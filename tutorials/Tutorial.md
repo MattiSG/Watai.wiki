@@ -218,7 +218,7 @@ This was a small test suite, but it was enough to see all parts of Watai, congra
 - You could try to create your own test suite, using the DuckDuckGo example and keeping the [other examples](https://github.com/MattiSG/Watai/tree/master/example/) nearby to see more complex uses.
 - You could also try to [[run the example with Chrome|Testing-with-Chrome]].
 - If you need more in-depth information about some parts of Watai, read the [[references|Home#writing-test-suites]].
-- If you’re still not sure about Watai or where it should fit in your development process, check out the [[rationale|Rationale]].
+- If you’re still not sure about Watai or where it should fit in your development process, check out how it [[compares|Comparison]] to other web integration testing frameworks.
 
 - - - - - - -
 

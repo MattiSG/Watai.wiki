@@ -1,8 +1,8 @@
 We will use [SauceLabs](https://saucelabs.com) and [CircleCI](https://circleci.com) to automate continuous integration testing with [Watai](https://github.com/MattiSG/Watai/). SauceLabs is [free for open-source projects](https://saucelabs.com/open-source).
 
-1. Create a new (bot) user on [GitHub](http://github.com/).
+1. Create a new (machine) user on [GitHub](http://github.com/).
 2. Give it access to the repo you want to test.
-3. Create a new [Open Sauce](https://saucelabs.com/opensauce/) account, logging in with that bot user.
+3. Create a new [Open Sauce](https://saucelabs.com/opensauce/) account, logging in with that machine user.
 4. Add repo to [CircleCI](https://circleci.com).
 5. Get your SauceLabs [access token](https://saucelabs.com/beta/user-settings) and add it as `SAUCE_ACCESS_KEY` to CircleCI through the Web UI ([Circle](https://circleci.com/) > repo > settings > Environment variables).
 6. Add Watai as a dependency to your project (`npm install --save-dev watai`).

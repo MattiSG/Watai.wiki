@@ -1,4 +1,4 @@
-We will use [SauceLabs](https://saucelabs.com) and [CircleCI](https://circleci.com) to automate continuous integration testing with [Watai](https://github.com/MattiSG/Watai/).
+We will use [SauceLabs](https://saucelabs.com) and [CircleCI](https://circleci.com) to automate continuous integration testing with [Watai](https://github.com/MattiSG/Watai/). SauceLabs is [free for open-source projects](https://saucelabs.com/open-source).
 
 1. Create a new (bot) user on [GitHub](http://github.com/).
 2. Give it access to the repo you want to test.

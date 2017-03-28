@@ -134,7 +134,7 @@ The name of the suite defaults to the containing folder's name. If you want to s
 
 #### `driverCapabilities` ####
 
-A hash that more or less precisely defines which browser you want to run the test in. See all possible values on the [Selenium documentation](http://code.google.com/p/selenium/wiki/DesiredCapabilities).
+A hash that more or less precisely defines which browser you want to run the test in. See all possible values on the [Selenium documentation](https://github.com/SeleniumHQ/selenium/wiki/DesiredCapabilities).
 
 ### Advanced ###
 

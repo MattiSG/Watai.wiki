@@ -24,7 +24,7 @@ machine:
 
 dependencies:
   post:
-    - npm install saucelabs@0.1.1 # allow sending Watai results to SauceLabs
+    - npm install saucelabs@0.1.1 # allow sending Watai results to SauceLabs; version lock needed due to https://github.com/danjenkins/node-saucelabs/pull/21
     - wget https://saucelabs.com/downloads/sc-latest-linux.tar.gz
     - tar -xzf sc-latest-linux.tar.gz
 

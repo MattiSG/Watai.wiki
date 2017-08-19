@@ -40,8 +40,8 @@ We could try and factor all DOM definitions in variables:
 ```java
 public class ZeroClickBoxTest {
 	public static final String	SEARCHBOX_FIELD_NAME = "q",
-								ZEROCLICKHEADING_ID = "zero_click_heading",
-								AMBIGUOUS_LOOKUP_TERM = "Toto";
+					ZEROCLICKHEADING_ID = "zero_click_heading",
+					AMBIGUOUS_LOOKUP_TERM = "Toto";
 
 	public static void main(String[] args) {
 		WebSpec spec = new WebSpec().mozilla();

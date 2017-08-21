@@ -30,8 +30,14 @@ Testing suite files
 -------------------
 
 The test suite automating the above scenario is already available. [Download it](https://github.com/MattiSG/Watai/wiki/tutorials/Watai-DuckDuckGo-example.zip) and open it in your file browser.
-
-[[/tutorials/images/duckduckgo_folderlisting.png|alt=Folder listing]]
+```
+DuckDuckGo
+|- config.js
+|- SearchBarComponent.js
+|- ZeroClickComponent.js
+|- ZeroClickFixture.js
+\- ZeroClickScenario.js
+```
 
 We see a `config` file, two `Component` files, a `Scenario` and a `Fixture` file.
 These are all the parts of a Watai test. Let’s examine them in more details.
